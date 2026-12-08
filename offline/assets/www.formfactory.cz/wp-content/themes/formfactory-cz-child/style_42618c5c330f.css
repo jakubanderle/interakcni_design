@@ -1,0 +1,26 @@
+/*
+Theme Name: Form Factory CZ
+Theme URI: http://formfactory.cz/
+Description: Popis vašeho child theme
+Author: Vaše jméno
+Author URI: http://formfactory.cz/
+Template: formfactory
+Version: 1.2
+*/
+@import url("../formfactory/style_b7a6ac25c2e2.css");
+
+/* Logo over header */
+
+body header.wp-block-template-part .wp-block-group.over-logo {
+	transition: all 0.5s;
+}
+body:not(.scroll-down) header.wp-block-template-part .wp-block-group.over-logo {
+    transform-origin: 0% 0%;
+    transform: scale(1.1);
+}
+@media(max-width: 600px){
+    header.wp-block-template-part .wp-block-group.over-logo {
+        padding-right: var(--wp--preset--spacing--20) !important;
+        padding-left: var(--wp--preset--spacing--20) !important;
+    }
+}

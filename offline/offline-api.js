@@ -1,0 +1,5 @@
+// Synthetic responses; edit these handlers to simulate other states.
+window.get = async function(url) { const u=new URL(url, 'https://www.formfactory.cz/'); console.warn('Mock GET',u.pathname); if(u.pathname.endsWith('json-club.php')) return u.searchParams.has('clubid') ? {ID:u.searchParams.get('clubid'),type:[],slug:''} : []; throw Error('Unmocked GET: '+u.pathname); };
+window.post = async function(url,body) { const b=body instanceof FormData || body instanceof URLSearchParams ? body : new URLSearchParams(body); if(b.has('getdate')) return '<option value="2027-01-15">15. 1. 2027</option>'; if(b.has('gettime')) return '<option value="10:00">10:00</option>'; return 'true'; };
+window.fetch = async function(url,options={}) { const method=(options.method||'GET').toUpperCase(); const data=method==='GET'?await get(url):await post(url,options.body); return new Response(typeof data==='string'?data:JSON.stringify(data),{status:200}); };
+document.addEventListener('submit',e=>{e.preventDefault();},true);

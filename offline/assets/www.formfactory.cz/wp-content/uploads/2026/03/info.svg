@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Vrstva_1" data-name="Vrstva 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #000;
+      }
+    </style>
+  </defs>
+  <circle cx="10" cy="10" r="9.57" fill="#fff"/>
+  <path class="cls-1" d="M8.44,3.85c0-.45.14-.81.43-1.1s.66-.43,1.14-.43.85.14,1.14.43.43.65.43,1.1-.14.81-.42,1.1-.66.44-1.14.44-.86-.15-1.14-.44-.42-.66-.42-1.1ZM11.45,17.67h-2.88V6.69h2.88v10.98Z"/>
+</svg>
