@@ -2,6 +2,8 @@
 
 https://jakubanderle.github.io/interakcni_design/offline/
 
+Celej web je v adresari `offline`. Ten staci zazipovat a odeslat nebo nevim...
+
 Instalace:
 
 ```bash
