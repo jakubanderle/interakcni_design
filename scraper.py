@@ -26,17 +26,17 @@ def get_urls(url):
             yield loc.text
 
 
-urls = list(set(get_urls(
-    "https://www.formfactory.cz/sitemap_index.xml"
-)))
+if __name__ == "__main__":
+    urls = list(set(get_urls(
+        "https://www.formfactory.cz/sitemap_index.xml"
+    )))
 
-filtered = []
-for url in urls:
-    if url.find("/en/") >= 0:
-        continue
-    print(url)
-    filtered.append(url)
+    filtered = []
+    for url in urls:
+        if url.find("/en/") >= 0:
+            continue
+        print(url)
+        filtered.append(url)
 
-print(f"Found {len(filtered)} pages")
-
-asyncio.run(download_pages(filtered))
+    print(f"Found {len(filtered)} pages")
+    asyncio.run(download_pages(filtered))
