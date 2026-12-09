@@ -1164,11 +1164,40 @@ if(typeof clientEvent !== 'undefined') {
 
     $(document).ready(function () {
 
-        $("#calendar_type_select").change(function () {
+        const typeSelect = $("#calendar_type_select");
 
-            window.location = "/calendar?type=" + $(this).val();
+        function normalizeName(name) {
+            return name.replace(/[®™\uFE0F]/g, "")
+                .trim()
+                .toLowerCase();
+        }
 
-        });
+        function filterLessons() {
+            const selected = typeSelect.val();
+            const name = normalizeName(
+                typeSelect.find(":selected").text()
+            );
+
+            $(".event").each(function () {
+                const eventName = normalizeName(
+                    $(this).find(".event_name").text()
+                );
+
+                $(this).toggle(!selected || eventName === name);
+            });
+        }
+
+        typeSelect.change(filterLessons);
+
+        const initialType = new URLSearchParams(
+            window.location.search
+        ).get("type");
+
+        if (initialType) {
+            typeSelect.val(initialType);
+            typeSelect.trigger("chosen:updated");
+            typeSelect.trigger("change");
+        }
 
         
 
