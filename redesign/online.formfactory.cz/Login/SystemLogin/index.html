@@ -1,141 +1,270 @@
-
 <!DOCTYPE html>
+<html lang="cs">
 
-<html>
-<head><meta content="default-src 'self' file: data: blob:; script-src 'self' file: 'unsafe-inline' 'unsafe-eval' blob: https://*.googleapis.com https://*.gstatic.com; style-src 'self' file: 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' file: data: blob: https://*.googleapis.com https://*.gstatic.com https://*.google.com https://basemaps.cartocdn.com; font-src 'self' file: data: https://fonts.gstatic.com; connect-src https://*.googleapis.com https://*.gstatic.com https://*.google.com; worker-src 'self' blob:; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'" http-equiv="Content-Security-Policy"/><script>window.OFFLINE_ORIGIN = "https://online.formfactory.cz/Login/SystemLogin";</script><script src="../../../offline-api.js"></script>
-<title>
+<head>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' file: data: blob:;
+                   script-src 'self' file: 'unsafe-inline' 'unsafe-eval' blob: https://*.googleapis.com https://*.gstatic.com;
+                   style-src 'self' file: 'unsafe-inline' https://fonts.googleapis.com;
+                   img-src 'self' file: data: blob: https://*.googleapis.com https://*.gstatic.com https://*.google.com https://basemaps.cartocdn.com;
+                   font-src 'self' file: data: https://fonts.gstatic.com;
+                   connect-src https://*.googleapis.com https://*.gstatic.com https://*.google.com;
+                   worker-src 'self' blob:;
+                   form-action 'none';
+                   frame-src 'none';
+                   object-src 'none';
+                   base-uri 'none'" />
 
-        
+    <script>
+        window.OFFLINE_ORIGIN = "https://online.formfactory.cz/Login/SystemLogin";
+    </script>
 
-    Přihlášení
+    <script src="../../../offline-api.js"></script>
 
-    
+    <title>Přihlášení</title>
 
-    </title>
-<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
-<meta content="width=device-width, initial-scale=1, maximum-scale=1" name="viewport"/>
-<title>Přihlášení</title>
-<link href="../../../assets/static.bs.efitness.com.pl/userfilespublic/1304/Images/favicon.ico" rel="shortcut icon" type="image/x-icon"/>
-<link href="../../../assets/online.formfactory.cz/Content/v1/Css/styles.css" rel="stylesheet" type="text/css"/>
-<link href="../../../assets/static.bs.efitness.com.pl/userfilespublic/1304/Styles/system-login2.css" media="screen" rel="stylesheet" type="text/css"/>
-<script src="../../../assets/online.formfactory.cz/content/shared/js/all_a88d72a01632"></script>
-<script src="../../../assets/online.formfactory.cz/content/shared/js/cs_acc9e4cd8604"></script>
-<script src="../../../assets/online.formfactory.cz/content/v1/js/all_58222eb7323e"></script>
-<!--[if lt IE 9]>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+    <meta name="Robots" content="index,follow" />
 
-<script src="/Content/shared/Scripts/html5shiv.js" type="text/javascript"></script>
+    <link href="../../../assets/static.bs.efitness.com.pl/userfilespublic/1304/Images/favicon.ico" rel="shortcut icon"
+        type="image/x-icon" />
 
-<![endif]-->
-<link href="../../../assets/www.formfactory.cz/timetable/login-add_1f142e4bf3e1.css" rel="stylesheet" type="text/css"/>
-<!-- Facebook Pixel Code -->
+    <link href="../../../assets/online.formfactory.cz/Content/v1/Css/styles.css" rel="stylesheet" type="text/css" />
 
-<noscript>
-<img height="1" src="https://www.facebook.com/tr?id=2329323123968780&amp;ev=PageView
+    <link href="../../../assets/static.bs.efitness.com.pl/userfilespublic/1304/Styles/system-login2.css"
+        rel="stylesheet" media="screen" type="text/css" />
 
-&amp;noscript=1" width="1"/>
-</noscript>
-<!-- End Facebook Pixel Code -->
-<!-- Google Tag Manager -->
+    <script src="../../../assets/online.formfactory.cz/content/shared/js/all_a88d72a01632"></script>
+    <script src="../../../assets/online.formfactory.cz/content/shared/js/cs_acc9e4cd8604"></script>
+    <script src="../../../assets/online.formfactory.cz/content/v1/js/all_58222eb7323e"></script>
 
-<!-- End Google Tag Manager -->
-<meta content="index,follow" name="Robots"/>
-<link href="../../../offline-api.css" rel="stylesheet"/></head>
+    <link href="../../../assets/www.formfactory.cz/timetable/login-add_1f142e4bf3e1.css" rel="stylesheet"
+        type="text/css" />
+
+    <link href="../../../offline-api.css" rel="stylesheet" />
+
+    <style>
+        #LogInContent form {
+            display: flex !important;
+            flex-direction: column !important;
+        }
+
+        #LogInContent form>.error {
+            order: 0 !important;
+        }
+
+        #LogInContent form>.fields:has(#Login) {
+            order: 1 !important;
+        }
+
+        #LogInContent form>.fields:has(#Password) {
+            order: 2 !important;
+        }
+
+        #LogInContent #SubmitCredentials {
+            order: 3 !important;
+        }
+
+        #LogInContent #reset-password {
+            order: 4 !important;
+        }
+
+        #LogInContent #buy-ticket {
+            order: 5 !important;
+        }
+    </style>
+</head>
+
 <body class="system-login-body">
-<!-- Google Tag Manager (noscript) -->
-<noscript></noscript>
-<!-- End Google Tag Manager (noscript) -->
-<div class="system-login">
-<a class="logo" data-original-href="https://online.formfactory.cz/index" href="#"></a>
-<div id="LogInContent">
-<form action="/Login/SystemLogin" data-original-action="/Login/SystemLogin" method="post">
-<span class="fields">
-<label>Login:</label>
-<input id="Login" name="Login" type="text" value=""/>
-</span>
-<span class="fields">
-<label>Heslo:</label>
-<input autocomplete="off" id="Password" name="Password" type="password"/>
-</span>
-<div id="reset-password">
-<a data-original-href="https://online.formfactory.cz/Login/SystemResetPassword" href="#" id="reset-password-link">Zapomněl jsi heslo?</a>
-</div>
-<div id="buy-ticket">
 
-        Nemáš ještě účet? <a data-original-href="https://online.formfactory.cz/buy-membership" href="#">Zaregistruj se</a>
-</div>
-<input name="Direct" type="hidden" value=""/>
-<input class="button" id="SubmitCredentials" name="SubmitCredentials" type="submit" value="Přihlášení"/>
-</form>
-</div>
-<div class="footer"></div>
-</div>
-<!-- system login -->
-<script type="text/javascript">
+    <div class="system-login">
 
-	/* <![CDATA[ */
+        <a class="logo" data-original-href="https://online.formfactory.cz/index" href="#">
+        </a>
 
-	var seznam_retargeting_id = 66045;
+        <div id="LogInContent">
 
-	/* ]]> */
+            <form action="/Login/SystemLogin" data-original-action="/Login/SystemLogin" method="post" novalidate>
 
-</script>
-<script src="//c.imedia.cz/js/retargeting.js" type="text/javascript"></script>
-<script>
+                <span class="fields">
+                    <label for="Login">E-mail:</label>
+                    <input id="Login" name="Login" type="text" inputmode="email" autocomplete="username" value="" />
+                </span>
 
-   $(function() {
+                <span class="fields">
+                    <label for="Password">Heslo:</label>
+                    <input id="Password" name="Password" type="password" autocomplete="current-password" />
+                </span>
 
-       var replaceText = function(selector, containsText, replaceText) {
+                <input class="button" id="SubmitCredentials" name="SubmitCredentials" type="submit"
+                    value="Přihlášení" />
 
-           $(selector+':contains('+containsText+')').text(replaceText);
+                <div id="reset-password">
+                    <a data-original-href="https://online.formfactory.cz/Login/SystemResetPassword" href="#"
+                        id="reset-password-link">
+                        Zapomněl jsi heslo?
+                    </a>
+                </div>
 
-       }
+                <div id="buy-ticket">
+                    Nemáš ještě účet?
+                    <a data-original-href="https://online.formfactory.cz/buy-membership" href="#">
+                        Zaregistruj se
+                    </a>
+                </div>
 
-       replaceText('.error', 'adresa v systému neexistuje', 'Tato emailová adresa nebyla nalezena. Požádejte o přístupové údaje na recepci kteréhokoliv klubu FF.');
+                <input name="Direct" type="hidden" value="" />
 
-       replaceText('.error', 'e-mail does not exist in the system', 'This email adress is not registered. Ask for login details at any FF reception desk.');
+            </form>
 
-       replaceText('label', 'Login:', 'E-mail:');
+        </div>
 
-       if ($("input#Login").length > 0){
+        <div class="footer"></div>
 
-           $("input#Login").focus();
+    </div>
 
-       }
+    <script>
+        $(function () {
 
-       if($('label:contains(Heslo)').length || $('h1:contains(hesla)').length){
+            var replaceText = function (
+                selector,
+                containsText,
+                replaceText
+            ) {
+                $(selector + ':contains(' + containsText + ')')
+                    .text(replaceText);
+            };
 
-           $('html').attr('lang','cs');
+            replaceText(
+                '.error',
+                'adresa v systému neexistuje',
+                'Tato emailová adresa nebyla nalezena. Požádejte o přístupové údaje na recepci kteréhokoliv klubu FF.'
+            );
 
-           if ($("a[href='/buy-membership']").length > 0){
+            replaceText(
+                '.error',
+                'e-mail does not exist in the system',
+                'This email adress is not registered. Ask for login details at any FF reception desk.'
+            );
 
-               $("a[href='/buy-membership']").attr("href","https://www.formfactory.cz/clenstvi/");
+            replaceText('label', 'Login:', 'E-mail:');
 
-           }
+            if ($("input#Login").length > 0) {
+                $("input#Login").focus();
+            }
 
-           if ($("#LogInContent #buy-ticket").length > 0){
+            if (
+                $('label:contains(Heslo)').length ||
+                $('h1:contains(hesla)').length
+            ) {
+                $('html').attr('lang', 'cs');
 
-               $( "#LogInContent #buy-ticket" ).append('<div class="multisport">Máš kartu MultiSport a nemáš u nás účet? <a href="https://www.formfactory.cz/multisport">Vytvořit účet pro uživatele MultiSport</a></div>');
+                if ($("a[href='/buy-membership']").length > 0) {
+                    $("a[href='/buy-membership']").attr(
+                        "href",
+                        "https://www.formfactory.cz/clenstvi/"
+                    );
+                }
 
-           }
+                if ($("#LogInContent #buy-ticket").length > 0) {
+                    $("#LogInContent #buy-ticket").append(
+                        '<div class="multisport">' +
+                        'Máš kartu MultiSport a nemáš u nás účet? ' +
+                        '<a href="#" data-original-href="https://www.formfactory.cz/multisport">' +
+                        'Vytvořit účet pro uživatele MultiSport' +
+                        '</a></div>'
+                    );
+                }
 
-       }else{
+            } else {
 
-           if ($("a[href='/buy-membership']").length > 0){
+                if ($("a[href='/buy-membership']").length > 0) {
+                    $("a[href='/buy-membership']").attr(
+                        "href",
+                        "https://www.formfactory.cz/en/memberships/"
+                    );
+                }
 
-               $("a[href='/buy-membership']").attr("href","https://www.formfactory.cz/en/memberships/");
+                if ($("#LogInContent #buy-ticket").length > 0) {
+                    $("#LogInContent #buy-ticket").append(
+                        '<div class="multisport">' +
+                        'Do you have a MultiSport card and no FF account? ' +
+                        '<a href="#" data-original-href="https://www.formfactory.cz/en/multisport">' +
+                        'Create an account for the MultiSport user' +
+                        '</a></div>'
+                    );
+                }
+            }
 
-           }
+            // Login validation
 
-           if ($("#LogInContent #buy-ticket").length > 0){
+            const form = $("#LogInContent form");
+            const email = $("#Login");
+            const password = $("#Password");
 
-               $( "#LogInContent #buy-ticket" ).append('<div class="multisport">Do you have a MultiSport card and no FF account? <a href="https://www.formfactory.cz/en/multisport">Create an account for the MultiSport user</a></div>');
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-           }
+            function clearError() {
+                form.find(".error").remove();
+                email.removeAttr("aria-invalid");
+                password.removeAttr("aria-invalid");
+            }
 
-       }
+            function showError(message, input) {
+                $("<div>", {
+                    class: "error",
+                    role: "alert",
+                    text: message
+                }).prependTo(form);
 
-   });
+                if (input) {
+                    input.attr("aria-invalid", "true");
+                    input.focus();
+                }
+            }
 
-</script>
+            form[0].addEventListener("submit", function (event) {
+                event.preventDefault();
+                event.stopImmediatePropagation();
+
+                clearError();
+
+                const emailValue = email.val().trim();
+
+                if (!emailValue) {
+                    showError(
+                        "Zadejte e-mailovou adresu",
+                        email
+                    );
+                    return;
+                }
+
+                if (!emailRegex.test(emailValue)) {
+                    showError(
+                        "Neplatný formát e-mailové adresy",
+                        email
+                    );
+                    return;
+                }
+
+                if (!password.val()) {
+                    showError(
+                        "Zadejte heslo",
+                        password
+                    );
+                    return;
+                }
+
+                showError("Neplatný login nebo heslo");
+
+            }, true);
+
+            email.on("input", clearError);
+            password.on("input", clearError);
+
+        });
+    </script>
+
 </body>
+
 </html>
