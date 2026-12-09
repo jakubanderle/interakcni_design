@@ -452,10 +452,7 @@ li.is-style-three-dots:where(.wp-block-navigation-submenu)>:where(button)>span.w
       }
 
       function getMapClubs() {
-        if (state.sortByDistance && state.nearestCity && !state.mapSearchText) {
-          return state.clubs.filter(club => String(club.city || club.place || "") === state.nearestCity);
-        }
-        return state.clubs.filter(club => !state.mapSearchText || matchesQuery(club, state.mapSearchText));
+        return state.sorted;
       }
 
       function renderCitySuggestions() {
@@ -774,8 +771,9 @@ li.is-style-three-dots:where(.wp-block-navigation-submenu)>:where(button)>span.w
         const visibleClubs = state.mapFocusClubId
           ? state.clubs.filter(club => clubKey(club) === state.mapFocusClubId)
           : getMapClubs();
-        const visibleKeys = new Set(visibleClubs.filter(coordinates).map(clubKey));
-        if (state.forceVisibleClubId) visibleKeys.add(state.forceVisibleClubId);
+        const visibleKeys = new Set(
+          getMapClubs().filter(coordinates).map(clubKey)
+        );
         for (const club of state.clubs) {
           const pos = coordinates(club);
           if (!pos) continue;
@@ -900,6 +898,11 @@ li.is-style-three-dots:where(.wp-block-navigation-submenu)>:where(button)>span.w
         applySortAndFilter();
         renderCitySuggestions();
         scrollEntryToTop();
+
+        if (state.mapsLoaded) {
+          syncMarkers();
+          fitMapToClubs(getMapClubs());
+        }
       });
       searchInput.addEventListener("focus", renderCitySuggestions);
       searchInput.addEventListener("keydown", event => {
