@@ -13,8 +13,18 @@ document.addEventListener("DOMContentLoaded", () => {
         label.replaceChildren(flag);
 
         const link = language.querySelector("a");
+
+        link.removeAttribute("data-original-href");
+        link.setAttribute("href", "#");
+
         link.setAttribute("aria-label", "Switch to English");
         link.title = "Switch to English";
+
+        link.addEventListener("click", event => {
+            event.preventDefault();
+            event.stopPropagation();
+            alert("Našli jste přepínač jazyka!");
+        });
 
         menu.before(language);
 
@@ -25,7 +35,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
         search.innerHTML = `
             <button type="button" aria-label="Vyhledávání"
-                    title="Vyhledávání">
+                    title="Vyhledávání"
+                    onclick="alert('Našli jste vyhledávání!')">
                 <svg width="22" height="22"
                      viewBox="0 0 24 24"
                      fill="none"

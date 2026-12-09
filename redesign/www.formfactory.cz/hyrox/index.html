@@ -3638,6 +3638,32 @@
 
 	<link rel="stylesheet" href="../../components/navigation/navigation.css">
 	<script defer src="../../components/navigation/navigation.js"></script>
+	<style>
+		#terms .modalbox-content-wrap {
+			width: calc(100vw - 32px) !important;
+			max-width: 1200px !important;
+		}
+		#clubprice .modalbox-content-wrap {
+			width: calc(100vw - 32px) !important;
+    		max-width: 600px !important;
+		}
+
+		#terms .modalbox-content,
+		#clubprice .modalbox-content {
+			width: 100% !important;
+			max-width: 100% !important;
+			box-sizing: border-box !important;
+		}
+
+		#terms .modalbox-content > .is-position-sticky,
+		#clubprice .modalbox-content > .is-position-sticky {
+			width: 100% !important;
+			max-width: 100% !important;
+			box-sizing: border-box !important;
+			margin-left: 0 !important;
+			margin-right: 0 !important;
+		}
+	</style>
 </head>
 
 <body
@@ -4091,7 +4117,7 @@
 												<div class="wp-block-button is-style-fill">
 													<a class="wp-block-button__link has-base-color
 															has-contrast-background-color has-text-color
-															has-background has-link-color wp-element-button" href="#" data-original-href="#clubprice" style="border-top-left-radius:0px;
+															has-background has-link-color wp-element-button" href="#clubprice" style="border-top-left-radius:0px;
 															padding-right:var(--wp--preset--spacing--20);
 															padding-left:var(--wp--preset--spacing--20)">
 														Ceník lekcí
@@ -4110,7 +4136,7 @@
 												<div class="wp-block-button is-style-fill">
 													<a class="wp-block-button__link has-base-color
 															has-contrast-background-color has-text-color
-															has-background has-link-color wp-element-button" href="#" data-original-href="#terms" style="border-top-left-radius:0px;
+															has-background has-link-color wp-element-button" href="#terms" style="border-top-left-radius:0px;
 															padding-right:var(--wp--preset--spacing--20);
 															padding-left:var(--wp--preset--spacing--20)">
 														Podmínky služby
@@ -4525,7 +4551,7 @@
 						<div class="wp-block-button is-style-fill">
 							<a class="wp-block-button__link has-base-color
 															has-contrast-background-color has-text-color
-															has-background has-link-color wp-element-button" href="#" data-original-href="#clubprice" style="border-top-left-radius:0px;
+															has-background has-link-color wp-element-button" href="#clubprice" style="border-top-left-radius:0px;
 															padding-right:var(--wp--preset--spacing--20);
 															padding-left:var(--wp--preset--spacing--20)">
 								Ceník lekcí
@@ -4544,7 +4570,7 @@
 						<div class="wp-block-button is-style-fill">
 							<a class="wp-block-button__link has-base-color
 															has-contrast-background-color has-text-color
-															has-background has-link-color wp-element-button" href="#" data-original-href="#terms" style="border-top-left-radius:0px;
+															has-background has-link-color wp-element-button" href="#terms" style="border-top-left-radius:0px;
 															padding-right:var(--wp--preset--spacing--20);
 															padding-left:var(--wp--preset--spacing--20)">
 								Podmínky služby
@@ -5072,6 +5098,207 @@
 						}
 					}
 				</style>
+				<div class="wp-block-group alignfull modalbox has-base-tran-background-color has-background has-global-padding is-layout-constrained wp-block-group-is-layout-constrained"
+					id="terms" style="min-height:100vh;margin-top:0;margin-bottom:0;padding-top:0;padding-bottom:0">
+					<p class="modalbox-close wp-block-paragraph"> <a href="#close">close</a></p>
+					<div class="wp-block-group alignwide modalbox-content-wrap has-global-padding is-layout-constrained wp-container-core-group-is-layout-f02c77f6 wp-block-group-is-layout-constrained"
+						style="margin-top:0;margin-bottom:0;padding-top:0;padding-right:0;padding-bottom:0;padding-left:0">
+						<div class="wp-block-group alignwide modalbox-content has-base-color has-contrast-background-color has-text-color has-background has-link-color wp-elements-4 has-global-padding is-layout-constrained wp-container-core-group-is-layout-8dc2e765 wp-block-group-is-layout-constrained"
+							style="margin-top:0;margin-bottom:0;padding-top:0;padding-right:0;padding-bottom:0;padding-left:0">
+							<div class="wp-block-group has-contrast-background-color has-background is-content-justification-space-between is-nowrap is-layout-flex wp-container-core-group-is-layout-23289008 wp-block-group-is-layout-flex wp-container-5 is-position-sticky"
+								style="border-bottom-color:var(--wp--preset--color--contrast-2);border-bottom-width:1px;margin-top:0;margin-bottom:0;padding-top:var(--wp--preset--spacing--10);padding-right:var(--wp--preset--spacing--20);padding-bottom:var(--wp--preset--spacing--10);padding-left:var(--wp--preset--spacing--20)">
+								<p
+									class="is-style-default has-base-color has-text-color has-link-color has-medium-font-size wp-elements-5 wp-block-paragraph">
+									<strong>Podmínky služby HYROX</strong>
+								</p>
+								<div
+									class="wp-block-buttons is-content-justification-center is-layout-flex wp-container-core-buttons-is-layout-0aa01211 wp-block-buttons-is-layout-flex">
+									<div class="wp-block-button is-style-only-text"><a
+											class="wp-block-button__link has-contrast-2-background-color has-background wp-element-button"
+											href="#close"
+											style="padding-top:0.3rem;padding-right:0.6rem;padding-bottom:0.3rem;padding-left:0.6rem">✖</a>
+									</div>
+								</div>
+							</div>
+							<div class="wp-block-group alignwide has-global-padding is-layout-constrained wp-container-core-group-is-layout-1fa6327b wp-block-group-is-layout-constrained"
+								style="margin-top:0;margin-bottom:0;padding-top:var(--wp--preset--spacing--30);padding-right:var(--wp--preset--spacing--20);padding-bottom:var(--wp--preset--spacing--40);padding-left:var(--wp--preset--spacing--20)">
+								<h1 class="wp-block-heading"
+									style="padding-top:var(--wp--preset--spacing--20);padding-bottom:var(--wp--preset--spacing--20)">
+									Podmínky služby HYROX</h1>
+								<p class="wp-block-paragraph"><em>Ukázkové podmínky pro školní prototyp.</em></p>
+								<p class="wp-block-paragraph">Tyto podmínky upravují pravidla vstupu do klubu,
+									rezervace, účasti a storna lekcí HYROX.</p>
+								<p class="wp-block-paragraph">Rezervací lekce klient potvrzuje, že se s těmito
+									podmínkami seznámil a souhlasí s nimi.</p>
+								<h2 class="wp-block-heading"
+									style="padding-top:var(--wp--preset--spacing--20);padding-bottom:var(--wp--preset--spacing--20)">
+									1. Podmínky vstupu do klubu</h2>
+								<p class="wp-block-paragraph">Pro účast na lekci HYROX je nutné splnit jednu
+									z následujících podmínek vstupu do klubu:</p>
+								<ul class="wp-block-list">
+									<li style="margin-left:var(--wp--preset--spacing--10);padding-left:0">mít aktivní
+										členství odpovídající úrovně pro daný klub dle Všeobecných obchodních podmínek,
+										ve kterém se tréninková zóna HYROX nachází,</li>
+									<li style="margin-left:var(--wp--preset--spacing--10);padding-left:0">vstupovat do
+										klubu jako <strong>Držitel Multisport Karty</strong>,</li>
+									<li style="margin-left:var(--wp--preset--spacing--10);padding-left:0">nebo
+										využít <strong>jednorázový vstup dle aktuálního Ceníku</strong>.</li>
+								</ul>
+								<p class="wp-block-paragraph">Samotná lekce HYROX není součástí žádného
+									členství ani vstupů a je vždy hrazena samostatně dle platného Ceníku.</p>
+								<h2 class="wp-block-heading"
+									style="padding-top:var(--wp--preset--spacing--20);padding-bottom:var(--wp--preset--spacing--20)">
+									2. Rezervace lekce</h2>
+								<p class="wp-block-paragraph" style="margin-top:0.5rem;margin-bottom:0.5rem">2.1
+									Rezervace probíhá prostřednictvím rezervačního systému provozovatele a je závazná
+									okamžikem jejího potvrzení.</p>
+								<p class="wp-block-paragraph" style="margin-top:0.5rem;margin-bottom:0.5rem">2.2
+									Přihlašování na lekce HYROX je umožněno nejdříve 7 dní před začátkem
+									konkrétní lekce.</p>
+								<p class="wp-block-paragraph" style="margin-top:0.5rem;margin-bottom:0.5rem">2.3
+									Kapacita lekcí HYROX je omezená. Z tohoto důvodu je každá rezervace
+									považována za závaznou.</p>
+								<p class="wp-block-paragraph" style="margin-top:0.5rem;margin-bottom:0.5rem">2.4
+									Provozovatel si vyhrazuje právo lekci zrušit nebo upravit z provozních důvodů (např.
+									nemoc instruktora, technické potíže, mimořádné události). V takovém případě bude
+									klient informován a zaplacená částka mu bude vrácena do 14 dnů.</p>
+								<h2 class="wp-block-heading"
+									style="padding-top:var(--wp--preset--spacing--20);padding-bottom:var(--wp--preset--spacing--20)">
+									3. Storno podmínky</h2>
+								<p class="wp-block-paragraph" style="margin-top:0.5rem;margin-bottom:0.5rem">3.1
+									Rezervaci lekce HYROX lze bezplatně zrušit nejpozději 24 hodin před jejím
+									začátkem, a to výhradně prostřednictvím rezervačního systému. V takovém případě bude
+									Klientovi zaplacená částka do 14 dnů vrácena.</p>
+								<p class="wp-block-paragraph" style="margin-top:0.5rem;margin-bottom:0.5rem">3.2 Při
+									zrušení rezervace méně než 24 hodin před začátkem lekce nebo při neúčasti klienta
+									poplatek za lekci propadá v plné výši.</p>
+								<p class="wp-block-paragraph" style="margin-top:0.5rem;margin-bottom:0.5rem">3.3 Na
+									pozdější storna ani neúčast se neposkytuje náhrada, kredit ani přesun lekce na jiný
+									termín.</p>
+								<h2 class="wp-block-heading"
+									style="padding-top:var(--wp--preset--spacing--20);padding-bottom:var(--wp--preset--spacing--20)">
+									4. Dochvilnost a vstup na lekci</h2>
+								<p class="wp-block-paragraph" style="margin-top:0.5rem;margin-bottom:0.5rem">4.1 Klient
+									je povinen dostavit se na lekci včas.</p>
+								<p class="wp-block-paragraph" style="margin-top:0.5rem;margin-bottom:0.5rem">4.2 Vstup
+									na lekci po jejím zahájení není umožněn z organizačních a bezpečnostních důvodů.</p>
+								<p class="wp-block-paragraph" style="margin-top:0.5rem;margin-bottom:0.5rem">4.3 V
+									případě pozdního příchodu, kdy není klientovi umožněn vstup na lekci, nevzniká nárok
+									na vrácení poplatku, kredit ani přesun lekce na jiný termín.</p>
+								<h2 class="wp-block-heading"
+									style="padding-top:var(--wp--preset--spacing--20);padding-bottom:var(--wp--preset--spacing--20)">
+									5. Povinné vybavení</h2>
+								<p class="wp-block-paragraph" style="margin-top:0.5rem;margin-bottom:0.5rem">5.1 Účast
+									na lekci HYROX je podmíněna použitím vhodné sportovní obuvi a oblečení.</p>
+								<p class="wp-block-paragraph" style="margin-top:0.5rem;margin-bottom:0.5rem">5.2 Pokud
+									klient nemá vhodné sportovní vybavení, může mu být účast na lekci z bezpečnostních
+									důvodů odmítnuta.</p>
+								<h2 class="wp-block-heading"
+									style="padding-top:var(--wp--preset--spacing--20);padding-bottom:var(--wp--preset--spacing--20)">
+									6. Zdravotní stav a odpovědnost klienta</h2>
+								<p class="wp-block-paragraph" style="margin-top:0.5rem;margin-bottom:0.5rem">6.1 Klient
+									se účastní lekcí na vlastní odpovědnost a potvrzuje, že jeho zdravotní stav mu
+									umožňuje absolvovat tuto pohybovou aktivitu.</p>
+								<p class="wp-block-paragraph" style="margin-top:0.5rem;margin-bottom:0.5rem">6.2 Klient
+									je povinen před zahájením lekce informovat instruktora o jakýchkoli zdravotních
+									omezeních, úrazech, chronických obtížích nebo těhotenství.</p>
+								<p class="wp-block-paragraph" style="margin-top:0.5rem;margin-bottom:0.5rem">6.3
+									Provozovatel nenese odpovědnost za újmu vzniklou v důsledku zatajení nebo neúplného
+									uvedení zdravotních informací ze strany klienta.</p>
+								<h2 class="wp-block-heading"
+									style="padding-top:var(--wp--preset--spacing--20);padding-bottom:var(--wp--preset--spacing--20)">
+									7. Pravidla chování</h2>
+								<p class="wp-block-paragraph" style="margin-top:0.5rem;margin-bottom:0.5rem">7.1 Klient
+									je povinen dodržovat pokyny instruktora a provozní řád studia.</p>
+								<p class="wp-block-paragraph" style="margin-top:0.5rem;margin-bottom:0.5rem">7.2
+									Provozovatel si vyhrazuje právo vyloučit z lekce klienta, který svým chováním
+									narušuje průběh lekce nebo ohrožuje bezpečnost sebe či ostatních účastníků. V
+									takovém případě nevzniká nárok na vrácení poplatku.</p>
+								<h2 class="wp-block-heading"
+									style="padding-top:var(--wp--preset--spacing--20);padding-bottom:var(--wp--preset--spacing--20)">
+									8. Závěrečná ustanovení</h2>
+								<p class="wp-block-paragraph" style="margin-top:0.5rem;margin-bottom:0.5rem">8.1
+									Provozovatel si vyhrazuje právo tyto podmínky kdykoliv jednostranně upravit.
+									Aktuální znění je vždy dostupné na webových stránkách.</p>
+
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="wp-block-group alignfull modalbox has-base-tran-background-color has-background has-global-padding is-layout-constrained wp-block-group-is-layout-constrained"
+					id="clubprice" style="min-height:100vh;margin-top:0;margin-bottom:0;padding-top:0;padding-bottom:0">
+					<p class="modalbox-close wp-block-paragraph"> <a href="#close">close</a></p>
+					<div class="wp-block-group modalbox-content-wrap has-global-padding is-layout-constrained wp-container-core-group-is-layout-4d46f0a9 wp-block-group-is-layout-constrained"
+						style="margin-top:0;margin-bottom:0;padding-top:0;padding-right:0;padding-bottom:0;padding-left:0">
+						<div class="wp-block-group modalbox-content has-base-color has-contrast-background-color has-text-color has-background has-link-color wp-elements-24 has-global-padding is-layout-constrained wp-container-core-group-is-layout-6cabac27 wp-block-group-is-layout-constrained"
+							style="margin-top:0;margin-bottom:0;padding-top:0;padding-right:0;padding-bottom:0;padding-left:0">
+							<div class="wp-block-group has-contrast-background-color has-background is-content-justification-space-between is-nowrap is-layout-flex wp-container-core-group-is-layout-23289008 wp-block-group-is-layout-flex wp-container-7 is-position-sticky"
+								style="border-bottom-color:var(--wp--preset--color--contrast-2);border-bottom-width:1px;margin-top:0;margin-bottom:0;padding-top:var(--wp--preset--spacing--10);padding-right:var(--wp--preset--spacing--20);padding-bottom:var(--wp--preset--spacing--10);padding-left:var(--wp--preset--spacing--20)">
+								<p
+									class="is-style-default has-base-color has-text-color has-link-color has-medium-font-size wp-elements-25 wp-block-paragraph">
+									<strong>Ceník lekcí HYROX – vybrat klub</strong>
+								</p>
+								<div
+									class="wp-block-buttons is-content-justification-center is-layout-flex wp-container-core-buttons-is-layout-0aa01211 wp-block-buttons-is-layout-flex">
+									<div class="wp-block-button is-style-only-text"><a
+											class="wp-block-button__link has-contrast-2-background-color has-background wp-element-button"
+											href="#close"
+											style="padding-top:0.3rem;padding-right:0.6rem;padding-bottom:0.3rem;padding-left:0.6rem">✖</a>
+									</div>
+								</div>
+							</div>
+							<div class="wp-block-group alignwide has-global-padding is-layout-constrained wp-container-core-group-is-layout-62848d3f wp-block-group-is-layout-constrained"
+								style="margin-top:0;margin-bottom:0;padding-top:0;padding-right:var(--wp--preset--spacing--20);padding-bottom:var(--wp--preset--spacing--20);padding-left:var(--wp--preset--spacing--20)">
+								<h3 class="wp-block-heading has-large-font-size"
+									style="padding-top:var(--wp--preset--spacing--10);padding-bottom:var(--wp--preset--spacing--10);text-transform:uppercase">
+									<strong>BRNO</strong>
+								</h3>
+								<div
+									class="wp-block-buttons is-vertical is-layout-flex wp-container-core-buttons-is-layout-50d79857 wp-block-buttons-is-layout-flex">
+									<div class="wp-block-button is-style-only-arrow"><a
+											class="wp-block-button__link has-medium-font-size has-custom-font-size wp-element-button"
+											href="#"
+											onclick="event.preventDefault(); alert('Ceník lekcí HYROX – ukázka, cena není k dispozici.');"
+											style="text-transform:uppercase">CAMPUS</a></div>
+								</div>
+								<h3 class="wp-block-heading has-large-font-size"
+									style="padding-top:var(--wp--preset--spacing--10);padding-bottom:var(--wp--preset--spacing--10);text-transform:uppercase">
+									<strong>Ostrava</strong>
+								</h3>
+								<div
+									class="wp-block-buttons is-vertical is-layout-flex wp-container-core-buttons-is-layout-50d79857 wp-block-buttons-is-layout-flex">
+									<div class="wp-block-button is-style-only-arrow"><a
+											class="wp-block-button__link has-medium-font-size has-custom-font-size wp-element-button"
+											href="#"
+											onclick="event.preventDefault(); alert('Ceník lekcí HYROX – ukázka, cena není k dispozici.');"
+											style="text-transform:uppercase">hrabová</a></div>
+								</div>
+								<h3 class="wp-block-heading has-large-font-size"
+									style="padding-top:var(--wp--preset--spacing--10);padding-bottom:var(--wp--preset--spacing--10);text-transform:uppercase">
+									<strong>Praha</strong>
+								</h3>
+								<div class="wp-block-buttons is-vertical is-layout-flex wp-container-core-buttons-is-layout-e0a0fb9d wp-block-buttons-is-layout-flex"
+									style="margin-top:0;margin-bottom:0">
+									<div class="wp-block-button is-style-only-arrow"><a
+											class="wp-block-button__link has-medium-font-size has-custom-font-size wp-element-button"
+											href="#"
+											onclick="event.preventDefault(); alert('Ceník lekcí HYROX – ukázka, cena není k dispozici.');"
+											style="text-transform:uppercase">Karlín</a></div>
+									<div class="wp-block-button is-style-only-arrow"><a
+											class="wp-block-button__link has-medium-font-size has-custom-font-size wp-element-button"
+											href="#"
+											onclick="event.preventDefault(); alert('Ceník lekcí HYROX – ukázka, cena není k dispozici.');"
+											style="text-transform:uppercase">Na Knížecí</a></div>
+									<div class="wp-block-button is-style-only-arrow"><a
+											class="wp-block-button__link has-medium-font-size has-custom-font-size wp-element-button"
+											href="#"
+											onclick="event.preventDefault(); alert('Ceník lekcí HYROX – ukázka, cena není k dispozici.');"
+											style="text-transform:uppercase">Vinohradská</a></div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
 				<div class="wp-block-group alignfull modalbox has-base-tran-background-color has-background has-global-padding is-layout-constrained wp-block-group-is-layout-constrained"
 					id="timetables"
 					style="min-height:100vh;margin-top:0;margin-bottom:0;padding-top:0;padding-bottom:0">
