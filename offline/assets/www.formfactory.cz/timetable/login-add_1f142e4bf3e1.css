@@ -1,0 +1,139 @@
+@import url("../../fonts.googleapis.com/css_8b179bd78375.css"); *:not(i) {
+    font-family: 'Roboto Condensed' !important
+}
+
+:root {
+    --color-loginpage-box-background: #252525;
+    --color-calendar-second-text: #adadad;
+    --color-loginpage-box-border: #3b3b3b;
+    --color-loginpage-input-background: #FFF;
+    --color-loginpage-link: #ffffff;
+    --color-loginpage-link-hover: #d3d3d3;
+    --color-loginpage-label: #fff;
+    --color-loginpage-button-background: #c41d3e;
+	--color-loginpage: #FFF;
+    --border-radius: 8px;
+}
+.system-login-body div#LogInContent {
+    border-radius: var(--border-radius);
+    box-shadow: 0 3px 5px rgb(0 0 0 / 20%);
+    padding: 120px 40px 40px 40px;
+    animation: 0.8s ease-out 0s 1 slideIn;
+    position: relative;
+}
+.button, .btn {
+    text-decoration: none;
+    font-weight: bold;
+    text-transform: uppercase;
+    padding: 10px 20px;
+    border-radius: var(--border-radius);
+}
+input {
+    border-radius: var(--border-radius) !important;
+}
+a {
+    text-decoration: underline;
+    transition: all 444ms;
+}
+form[action^="/Login/SystemLogin"] {
+    display:flex;
+    flex-flow: column;
+}
+form>:nth-child(1) {
+    order: 1;
+}
+form>:nth-child(2) {
+    order: 2;
+}
+
+form>:nth-child(6) {
+    order: 3;
+}
+form>:nth-child(3) {
+    order: 4;
+}
+form>:nth-child(4) {
+    order: 5;
+}
+form>:nth-child(5) {
+    order: 6;
+}
+form>:nth-child(7) {
+    order: 8;
+}
+.fields label {
+    padding: 0 0 5px 0;
+}
+#reset-password {
+    margin-top: 20px;
+    border-radius: var(--border-radius);
+}
+.fields {
+    margin: 10px 0 0 0;
+}
+.system-login-body #LogInContent label {
+    font-weight: 400;
+}
+@keyframes slideIn {
+  0% {
+    transform: translateY(30px);
+    opacity: 0.1;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+body.system-login-body {
+  background: url("../wp-content/uploads/2026/04/2026-04_mz_bg-1.jpg") 50% 50%;
+  background-size: cover;
+}
+.multisport {
+    padding-top: 8px;
+}
+#LogInContent::before {
+    content: "";
+    position: absolute;
+    top: 40px;
+    right: 45%;
+    right: calc(45% + 15px);
+    padding: 5px 15px;
+    width: 35%;
+    height: 50px;
+    background: url("logo_ff_white_main.svg") no-repeat 50% 50%;
+    background-size: contain;
+    animation: 0.8s ease-out 0s 1 loadname;
+    animation-fill-mode: backwards;
+    animation-delay: 0s;
+}
+#LogInContent::after {
+	content: "MY ACCOUNT";
+	white-space: nowrap;
+	color: var(--color-loginpage-label);
+	text-decoration: none;
+	text-transform: uppercase;
+	position: absolute;
+	top: 50px;
+	left: 50%;
+	padding: 5px 15px;
+	border-left: solid 1px var(--color-loginpage-label);
+	white-space: nowrap;
+	font-weight: bold;
+	overflow: hidden;
+	display: block;
+}
+
+html[lang=cs] #LogInContent::after {
+    content: "M\016E J \00DA \010C ET";
+}
+@media (max-width: 450px){
+    .system-login-body div#LogInContent {
+        padding: 120px 20px 30px 20px;
+    }
+}
+.system-login-body #LogInContent h1 {
+    color: var(--color-loginpage-button-background);
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 140%;
+}

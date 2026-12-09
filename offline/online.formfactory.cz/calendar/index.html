@@ -1,0 +1,1454 @@
+<!DOCTYPE html>
+
+<html lang="cs">
+<head><meta content="default-src 'self' file: data: blob:; script-src 'self' file: 'unsafe-inline' 'unsafe-eval' blob: https://*.googleapis.com https://*.gstatic.com; style-src 'self' file: 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' file: data: blob: https://*.googleapis.com https://*.gstatic.com https://*.google.com https://basemaps.cartocdn.com; font-src 'self' file: data: https://fonts.gstatic.com; connect-src https://*.googleapis.com https://*.gstatic.com https://*.google.com; worker-src 'self' blob:; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'" http-equiv="Content-Security-Policy"/><script>window.OFFLINE_ORIGIN = "https://online.formfactory.cz/calendar";</script><script src="../../offline-api.js"></script>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<meta content="IE=Edge" http-equiv="X-UA-Compatible"/>
+<meta content="cms1" name="host"/>
+<meta content="20261201.5.masterDeploy" name="version"/>
+<title>Calendar</title>
+<meta content="Calendar" name="Description"/>
+<meta content="Calendar" name="Keywords"/>
+<meta content="index,follow" name="Robots"/>
+<meta content="width=device-width, initial-scale=1, maximum-scale=1" name="viewport"/>
+<link href="../../assets/online.formfactory.cz/favicon.ico" rel="shortcut icon" type="image/x-icon"/>
+<link href="../../assets/online.formfactory.cz/content/v1/css/all_ce46b11f667a" rel="stylesheet"/>
+<link href="../../assets/online.formfactory.cz/Content/v1/Css/styles_2f623a654e3a.css" rel="stylesheet" type="text/css"/>
+<link href="../../assets/online.formfactory.cz/Content/shared/styles/anchoring-prices_2f623a654e3a.css" rel="stylesheet" type="text/css"/>
+<link href="../../assets/static.bs.efitness.com.pl/userfilespublic/1304/Styles/style_2f623a654e3a.css" rel="stylesheet" type="text/css"/>
+<script src="../../assets/online.formfactory.cz/content/shared/js/all_a88d72a01632"></script>
+<script src="../../assets/online.formfactory.cz/content/shared/js/cs_acc9e4cd8604"></script>
+<script src="../../assets/online.formfactory.cz/content/v1/js/all_58222eb7323e"></script>
+<!--[if lt IE 9]>
+
+<script src="/Content/shared/Scripts/html5shiv.js" type="text/javascript"></script>
+
+<![endif]-->
+<script type="text/javascript">
+
+    $(document).ready(function () {
+
+		function mobileIcons() {
+
+			if(!$('html[lang=pl]').length) {
+
+                $('.google-play').attr('src', "/Content/shared/images/google-play.png");
+
+                $('.app-store').attr('src', "/Content/shared/images/app-store.png");
+
+			}
+
+			var gplaysrc = $('.google-play').attr('src');
+
+		}
+
+		mobileIcons();
+
+
+
+        var pathName = window.location.pathname;
+
+		var memberZoneView = getQueryStringParameterByName('m_v');
+
+		if(memberZoneView != null && memberZoneView != '')
+
+		    pathName = pathName + "?m_v=" + memberZoneView;
+
+
+
+		var selector = '.mainmenu li.flat a[href="' + pathName + '"]';
+
+		if($(selector).length = 1){
+
+		   $(selector).addClass('active');
+
+		}
+
+		if(pathName == '/')
+
+		  $('#menu-news').addClass('active');
+
+
+
+		if ($('#cookiebanner').exists() && $.cookie('bannercookie') == 'true') {
+
+		  $('#cookiebanner').hide();
+
+		}
+
+
+
+        $('#closecookiebanner').click(function(e){
+
+		  e.preventDefault();
+
+		  $('#cookiebanner').hide();
+
+		  $.cookie('bannercookie', 'true', { expires: 365 });
+
+		});
+
+        $('ul.mainmenu > li').on({
+
+            touchstart: function () {
+
+                $(this).addClass('touched');
+
+            },
+
+            mouseenter: function () {
+
+                var $this = $(this);
+
+                if (! $this.hasClass('touched')) {
+
+                    $this.children('ul').addClass('submenu-open');
+
+                }
+
+            },
+
+            mouseleave: function () {
+
+                var $this = $(this);
+
+                if (! $this.hasClass('touched')) {
+
+                    $this.children('ul').removeClass('submenu-open');
+
+                }
+
+            },
+
+            click: function () {
+
+                $(this).children('ul').toggleClass('submenu-open');
+
+            }
+
+        })
+
+
+
+		$('.club-network').hide();
+
+		var clubs = [{"name":"Anděl","id":895,"url":"andel.formfactory.cz","calendar":true,"hasPersonalTraining":false},{"name":"Argentinská","id":2481,"url":"argentinska.formfactory.cz","calendar":true,"hasPersonalTraining":false},{"name":"Bílý Dům","id":2668,"url":"bilydum.formfactory.cz","calendar":true,"hasPersonalTraining":false},{"name":"Botanická","id":2678,"url":"botanicka.formfactory.cz","calendar":true,"hasPersonalTraining":false},{"name":"Breda","id":2480,"url":"breda.formfactory.cz","calendar":true,"hasPersonalTraining":false},{"name":"Brumlovka","id":2238,"url":"brumlovka.formfactory.cz","calendar":true,"hasPersonalTraining":false},{"name":"Butovice","id":1185,"url":"butovice.formfactory.cz","calendar":true,"hasPersonalTraining":false},{"name":"Campus","id":2241,"url":"campusbrno.formfactory.cz","calendar":true,"hasPersonalTraining":false},{"name":"Centrum Černý Most","id":2626,"url":"centrumcernymost.formfactory.cz","calendar":true,"hasPersonalTraining":false},{"name":"Černý most Hasso","id":2237,"url":"cernymosthasso.formfactory.cz","calendar":true,"hasPersonalTraining":false},{"name":"Chodov","id":1046,"url":"chodov.formfactory.cz","calendar":true,"hasPersonalTraining":false},{"name":"Cubex","id":2336,"url":"cubex.formfactory.cz","calendar":true,"hasPersonalTraining":false},{"name":"Eden","id":1184,"url":"eden.formfactory.cz","calendar":true,"hasPersonalTraining":false},{"name":"Fénix","id":2685,"url":"fenix.formfactory.cz","calendar":true,"hasPersonalTraining":false},{"name":"Fügnerova","id":2684,"url":"fugnerova.formfactory.cz","calendar":true,"hasPersonalTraining":false},{"name":"Harfa","id":1186,"url":"harfa.formfactory.cz","calendar":true,"hasPersonalTraining":false},{"name":"Hostivař","id":1048,"url":"hostivar.formfactory.cz","calendar":true,"hasPersonalTraining":false},{"name":"Hrabová","id":2671,"url":"hrabova.formfactory.cz","calendar":true,"hasPersonalTraining":false},{"name":"Hradčanská","id":2309,"url":"hradcanska.formfactory.cz","calendar":true,"hasPersonalTraining":false},{"name":"Hůrka","id":2879,"url":"hurka.formfactory.cz","calendar":true,"hasPersonalTraining":false},{"name":"I.P.Pavlova","id":2240,"url":"ippavlova.formfactory.cz","calendar":true,"hasPersonalTraining":false},{"name":"Karlín","id":896,"url":"karlin.formfactory.cz","calendar":true,"hasPersonalTraining":false},{"name":"Karolina","id":1183,"url":"karolina.formfactory.cz","calendar":true,"hasPersonalTraining":false},{"name":"Kasárny","id":2677,"url":"kasarny.formfactory.cz","calendar":true,"hasPersonalTraining":false},{"name":"Kolbenova","id":2242,"url":"kolbenova.formfactory.cz","calendar":true,"hasPersonalTraining":false},{"name":"Ládví","id":2236,"url":"ladvi.formfactory.cz","calendar":true,"hasPersonalTraining":false},{"name":"Lannova","id":2679,"url":"lannova.formfactory.cz","calendar":true,"hasPersonalTraining":false},{"name":"Laso","id":2335,"url":"laso.formfactory.cz","calendar":true,"hasPersonalTraining":false},{"name":"Letňany","id":2087,"url":"letnany.formfactory.cz","calendar":true,"hasPersonalTraining":false},{"name":"Lipence","id":2881,"url":"lipence.formfactory.cz","calendar":true,"hasPersonalTraining":false},{"name":"Lužánky","id":1912,"url":"luzanky.formfactory.cz","calendar":true,"hasPersonalTraining":false},{"name":"Malešice","id":2479,"url":"malesice.formfactory.cz","calendar":true,"hasPersonalTraining":false},{"name":"Masarykova","id":2681,"url":"masarykova.formfactory.cz","calendar":true,"hasPersonalTraining":false},{"name":"Na Knížecí","id":2308,"url":"naknizeci.formfactory.cz","calendar":true,"hasPersonalTraining":false},{"name":"Náměstí Republiky","id":2875,"url":"namestirepubliky.formfactory.cz","calendar":true,"hasPersonalTraining":false},{"name":"Olomouc City","id":2877,"url":"olomouccity.formfactory.cz","calendar":true,"hasPersonalTraining":false},{"name":"Ostrava Avion","id":1804,"url":"ostrava-avion.formfactory.cz","calendar":true,"hasPersonalTraining":false},{"name":"Palladium","id":1187,"url":"palladium.formfactory.cz","calendar":true,"hasPersonalTraining":false},{"name":"Pankrác","id":1760,"url":"pankrac.formfactory.cz","calendar":true,"hasPersonalTraining":false},{"name":"Pardubice Forum","id":2676,"url":"forum-pardubice.formfactory.cz","calendar":true,"hasPersonalTraining":false},{"name":"Podkovářská","id":2672,"url":"podkovarska.formfactory.cz","calendar":true,"hasPersonalTraining":false},{"name":"Porubská","id":2870,"url":"porubska.formfactory.cz","calendar":true,"hasPersonalTraining":false},{"name":"Pragovka","id":2665,"url":"pragovka.formfactory.cz","calendar":true,"hasPersonalTraining":false},{"name":"Přímá","id":2880,"url":"prima.formfactory.cz","calendar":true,"hasPersonalTraining":false},{"name":"Průvan","id":2235,"url":"pruvan.formfactory.cz","calendar":true,"hasPersonalTraining":false},{"name":"Rochlice","id":2675,"url":"rochlice.formfactory.cz","calendar":true,"hasPersonalTraining":false},{"name":"SO-HO","id":2086,"url":"soho.formfactory.cz","calendar":true,"hasPersonalTraining":false},{"name":"Štěrboholy","id":2680,"url":"sterboholy.formfactory.cz","calendar":true,"hasPersonalTraining":false},{"name":"Stodůlky","id":1042,"url":"stodulky.formfactory.cz","calendar":true,"hasPersonalTraining":false},{"name":"Štúrova","id":2334,"url":"sturova.formfactory.cz","calendar":true,"hasPersonalTraining":false},{"name":"Václavské Náměstí","id":1041,"url":"vaclavak.formfactory.cz","calendar":true,"hasPersonalTraining":false},{"name":"Veveří","id":2878,"url":"veveri.formfactory.cz","calendar":true,"hasPersonalTraining":false},{"name":"Vinohradská","id":1043,"url":"vinohradska.formfactory.cz","calendar":true,"hasPersonalTraining":false},{"name":"Vlněna","id":1911,"url":"vlnena.formfactory.cz","calendar":true,"hasPersonalTraining":false},{"name":"Vršovická","id":1047,"url":"vrsovicka.formfactory.cz","calendar":true,"hasPersonalTraining":false},{"name":"Zahálka","id":2876,"url":"zahalka.formfactory.cz","calendar":true,"hasPersonalTraining":false},{"name":"Zličín","id":2478,"url":"zlicin.formfactory.cz","calendar":true,"hasPersonalTraining":false}];
+
+
+
+		if (clubs.length > 0) {
+
+		    $('.club-one-instance').hide();
+
+		    $('.club-network').show();
+
+		    $.each(clubs, function (index, club) {
+
+		        var li = $('<li/>').appendTo($('#calendar-submenu'));
+
+		        var li2 = $('<li/>').appendTo($('#buy-ticket-submenu'));
+
+                var li3 = $('<li/>').appendTo($('#buy-gift-submenu'));
+
+                var li4 = $('<li/>').appendTo($('#prospect-submenu'));
+
+                var li5 = $('<li/>').appendTo($('#buy-personal-training-submenu'));
+
+		        if(club.calendar)
+
+		            $('<a/>').text(club.name).attr('href', '//' + club.url + '/calendar').appendTo(li);
+
+		        $('<a/>').text(club.name).attr('href', '//' + club.url+ '/step-contact-data?onlyRegister=true?club=true').appendTo(li2);
+
+				$('<a/>').text(club.name).attr('href', '//' + club.url+ '/buy-gift?club=true').appendTo(li3);
+
+                $('<a/>').text(club.name).attr('href', '//' + club.url + '/prospect?club=true').appendTo(li4);
+
+                if (club.hasPersonalTraining)
+
+                    $('<a/>').text(club.name).attr('href', '//' + club.url + '/buy-pt?club=true').appendTo(li5);
+
+		    });
+
+		}
+
+
+
+		if($.cookie('kiosk') != null)
+
+		   $('html').addClass('kiosk');
+
+    });
+
+</script>
+<script type="text/javascript">
+
+if(window.location.hash.substr(1) == 'display'){
+
+    document.cookie = "cc_cookie={\"level\":[\"functional\",\"statistic\",\"marketing\"],\"revision\":1,\"data\":null,\"rfc_cookie\":false}; expires=Fri, 11 Mar 2033 20:20:00 GTM; path=/; domain=formfactory.cz";
+
+}
+
+</script>
+<script>
+
+window.addEventListener("DOMContentLoaded", function(){
+
+	referenceNode = document.querySelector('footer nav ul');
+
+	if(referenceNode){
+
+		var newNode = document.createElement("li");
+
+		newNode.innerHTML = '<a href="#" title="Nastavení cookies" data-cc="show-preferencesModal"><span class="cz">Nastavení cookies</span><span class="en">Cookies settings</span></a>';
+
+		referenceNode.appendChild(newNode);
+
+        var link = newNode.querySelector('a[data-cc="show-preferencesModal"]');
+
+        if (link) {
+
+          link.onclick = function (e) {
+
+            e.preventDefault();
+
+            CookieConsent.showPreferences();
+
+          };
+
+        }
+
+        var newNode2 = document.createElement("li");
+
+		newNode2.innerHTML = '<a href="https://www.formfactory.cz/pristup-muj-ucet/" class="cz">Pravidla rezervace skupinových lekcí</a><a href="https://www.formfactory.cz/en/access-to-my-account/" class="en">Group classes reservation rules</a>';
+
+		referenceNode.appendChild(newNode2);
+
+	}
+
+});
+
+</script>
+<link href="../../assets/www.formfactory.cz/cookies/cookieconsent.css" rel="stylesheet" type="text/css"/>
+<script defer="" src="../../assets/www.formfactory.cz/cookies/cookieconsent.umd.js"></script>
+<script defer="" src="../../assets/www.formfactory.cz/cookies/cookieconsent-config.js"></script>
+<link href="../../assets/www.formfactory.cz/timetable/add_ec7b3e57ee7e.css" rel="stylesheet" type="text/css"/>
+<!-- Google Tag Manager -->
+
+<!-- End Google Tag Manager -->
+<style>
+
+
+
+    /*Multiclub item remove from menu timetable*/#calendar-submenu li a[href^="//online"] {display: none;}
+
+    .cz, .en {display: none;}
+
+    html[lang=cs] .cz, html[lang=en] .en {display: block;}
+
+/* HIDDEN TICKETS */
+
+[meta\:id="52059"], /* multisport */
+
+[meta\:id="55401"], /* freepass */
+
+[meta\:id="68103"], /* weekpass */
+
+[meta\:id="77626"], /* 10-vstupu */
+
+[meta\:id="94274"], /* starterpack */
+
+[meta\:id="83204"], /* ITIC */
+
+[meta\:id="83201"], /* ITIC MC */
+
+[meta\:id="62314"] /* freeweekpass */ {
+
+     display: none !important;
+
+}
+
+/* hide consent email */
+
+fieldset.basicInformation label[for="consent-4409"], fieldset.basicInformation label[for="consent-4408"], fieldset.basicInformation label[for="consent-4407"] { display: none !important; }
+
+#danepodstawowe_form .consent-user-block .consent-item { margin: 0;}
+
+#danepodstawowe_form .consent-user-block .consent-item input[type="checkbox"] + label {margin-top: 5px;}
+
+</style>
+<link href="../../offline-api.css" rel="stylesheet"/></head>
+<body class="v1" id="club-body-id">
+<!-- Google Tag Manager (noscript) -->
+<noscript></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<script>
+
+if(typeof clientEvent !== 'undefined') {
+
+	clientEvent.addEvent('showScheduleEvent', function(json) {
+
+		dataLayer.push({
+
+			'zajecia': json.eventName,
+
+			'event': 'zajeciaPodglad',
+
+			'memberId': json.memberId,
+
+		});
+
+	});
+
+
+
+	clientEvent.addEvent('registerForClass', function(json) {
+
+		dataLayer.push({
+
+			'zajecia': json.eventName,
+
+			'event': 'zajeciaZapis',
+
+			'memberId': json.memberId,
+
+		});
+
+	});
+
+
+
+	clientEvent.addEvent('returnFromPayment', function(json) {
+
+		if(json.pay_product === "0" || json.pay_product == 1) { 
+
+			dataLayer.push({
+
+				'event': 'karnetZakup',
+
+				'memberId': json.memberId
+
+			});
+
+		}	
+
+	});
+
+}
+
+</script>
+<input class="dateFormat" type="hidden" value="dd.mm.yy"/>
+<header>
+<div class="languages">
+<div class="languagecontainer">
+<ul class="lang_list tabs">
+<li id="lang-en-GB">
+<a class="change-language-link" href="#" meta:lang="en-GB" title="English">
+
+                        En
+
+                    </a>
+</li>
+<li id="lang-cs-CZ">
+<a class="change-language-link" href="#" meta:lang="cs-CZ" title="český">
+
+                        Cz
+
+                    </a>
+</li>
+</ul>
+</div><!-- languagecontainer end -->
+</div><!-- languagecontainer end -->
+<div class="topbanner">
+<div class="container">
+<a class="bannerlink" href="../../www.formfactory.cz/index.html" title="Banner"></a>
+<a class="logo" href="../../www.formfactory.cz/index.html"></a>
+<a class="open-mobile-menu" href="#"><i aria-hidden="true" class="fa fa-bars"></i></a>
+</div><!-- container end -->
+</div><!-- topbanner end -->
+<nav><div class="menucontainer">
+<ul class="mainmenu">
+<li class="flat"><a data-original-href="https://online.formfactory.cz/inside-club" href="#" id="menu-members-inside-club" title="Uvnitř klubu">Uvnitř klubu</a></li>
+<li class="flat"><a data-original-href="https://online.formfactory.cz/index" href="#" id="menu-news" title="Aktuality">Aktuality</a></li>
+<li class="flat club-one-instance"><a href="index.html" title="Rozvrh">Rozvrh</a></li>
+<li class="club-network dropdown">
+<span>Rozvrh</span>
+<ul class="submenu" id="calendar-submenu"></ul>
+</li>
+<li class="flat club-one-instance"><a data-original-href="https://online.formfactory.cz/step-contact-data?onlyRegister=true" href="#" title="Registrace">Registrace</a></li>
+<li class="club-network dropdown">
+<span>Registrace</span>
+<ul class="submenu" id="buy-ticket-submenu"></ul>
+</li>
+<li class="flat club-one-instance"><a data-original-href="https://online.formfactory.cz/buy-gift" href="#" title="Koupit dárek">Koupit dárek</a></li>
+<li class="club-network dropdown">
+<span>Koupit dárek</span>
+<ul class="submenu" id="buy-gift-submenu"></ul>
+</li>
+<li class="flat"><a href="../Login/SystemLogin/index.html" title="Spravovat svůj účet">Spravovat svůj účet</a></li>
+</ul>
+<div class="modulebox">
+<div class="moduleHtml">
+</div>
+<div class="moduleContent">
+<ul class="loginmenu">
+<li><a href="#" id="loginmenu_log_in" title="Přihlášení">Přihlášení »</a></li>
+</ul>
+<script type="text/javascript">
+
+    $(document).ready(function () {
+
+        $('#loginmenu_log_in').click(function (e) {
+
+            e.preventDefault();
+
+            window.location = "/Login/SystemLogin" + "?returnurl=" + encodeURIComponent(window.location);
+
+        });
+
+    });
+
+</script>
+</div>
+</div>
+</div><!-- menucontainer end --></nav>
+</header>
+<div id="widecontainer">
+<div class="clearfix" id="innercontainer">
+<div class="modulebox">
+<div class="moduleHtml">
+</div>
+<div class="moduleContent">
+<section class="calendar_header">
+<h1>Rozvrh</h1>
+<div style="clear:both;"></div>
+<div class="calendar_registered_meetings_0" id="calendar_registered_meetings">
+</div>
+<script type="text/javascript">
+
+        $(document).ready(function () {
+
+        $(document).on('click','.calendar_cancel_reservation', function (e) {
+
+            e.preventDefault();
+
+            if (confirm($(this).attr('title'))) {
+
+                var id = $(this).attr('meta:id');
+
+                var sid = $(this).attr('meta:sid');
+
+                var mid = $(this).attr('meta:mid');
+
+                $(this).hide();
+
+                $.post("/Schedule/CancelReservation", { id: id, all: $('#calendar_show_all_reservations').val(), memberID: mid }, function (data) {
+
+                    $('.calendar_registered_meetings_'+mid).html(data);
+
+                    resigned(sid);
+
+                });
+
+            }
+
+        });
+
+
+
+        $(document).on('click','.calendar_show_all', function (e) {
+
+            e.preventDefault();
+
+            var mid = $(this).attr('meta:mid');
+
+            $.get("/Schedule/GetRegisteredMeetings?memberID="+mid, { all: true }, function (data) {
+
+                $('.calendar_registered_meetings_'+mid).html(data);
+
+            });
+
+        });
+
+
+
+        $(document).on('click','.calendar_show_less', function (e) {
+
+            e.preventDefault();
+
+            var index = 0;
+
+            var mid = $(this).attr('meta:mid');
+
+            $('.calendar_registered_meetings_' + mid +' ol li').each(function () {
+
+                index++;
+
+                if (index > 3)
+
+                    $(this).hide();
+
+            });
+
+            $(this).hide();
+
+            if (index > 3)
+
+                $('.calendar_registered_meetings_' + mid + ' .calendar_show_all').show();
+
+        });
+
+
+
+           $(document).on('click','.calendar-pay-for-class2', function (e) {
+
+            e.preventDefault();
+
+            openScheduleItem($(this).data('schedule-item-id'), $(this).data('member-id'));
+
+        });
+
+    });
+
+</script>
+</section><!-- calendar_header end -->
+<section class="calendar_main">
+<div class="filters clearfix">
+<div class="filters-block">
+<form action="#" data-original-action="#" id="calendar_filters_form" method="post">
+<label>Filtrování výsledků do:</label>
+<select id="calendar_type_select">
+<option value="">Všechny druhy cvičení</option>
+<option value="100822">#Health </option>
+<option value="104930">AKADEMIE AEROBIKU </option>
+<option value="59894">AQUAGYM </option>
+<option value="105110">BALLET WORKOUT </option>
+<option value="87263">BARRE WORKOUT </option>
+<option value="107528">Body Reset </option>
+<option value="59877">BODY TRAINING </option>
+<option value="103048">Body weight </option>
+<option value="59899">BODYATTACK®️ </option>
+<option value="59898">BODYBALANCE®️ </option>
+<option value="59900">BODYCOMBAT®️ </option>
+<option value="95683">BODYFORM </option>
+<option value="64239">BODYJAM® </option>
+<option value="71758">BODYPUMP (english) </option>
+<option value="92264">BODYPUMP ®️ EXTRA </option>
+<option value="106802">BODYPUMP HEAVY </option>
+<option value="59897">BODYPUMP®️ </option>
+<option value="59906">BODYSTEP®️ </option>
+<option value="97363">BODYSTYLING </option>
+<option value="86720">BOOTY WORKOUT </option>
+<option value="59883">BOSU </option>
+<option value="59888">BOX </option>
+<option value="89109">BOX - sparing </option>
+<option value="99789">BOX - ZAČÁTEČNÍCI + POKROČILÍ </option>
+<option value="98130">BOX POKROČILÍ </option>
+<option value="79695">BOX ZAČÁTEČNÍCI </option>
+<option value="100069">BOXERSKÝ KLUB </option>
+<option value="84660">BŘICHO ZADEK </option>
+<option value="91262">CARDIO BOX </option>
+<option value="110130">CARDIO DANCE </option>
+<option value="104940">CHI-TONING </option>
+<option value="98764">CHOREO DANCE </option>
+<option value="101563">CORE &amp; STRETCH </option>
+<option value="60284">CORE TRAINING </option>
+<option value="100114">CORE YOGA </option>
+<option value="61914">CROSS TRAINING </option>
+<option value="71698">Cvičení s Kettlebelly </option>
+<option value="59887">CYCLING </option>
+<option value="59882">DANCE AEROBIC </option>
+<option value="93273">DANCE JOGA </option>
+<option value="81141">DANCEFIT </option>
+<option value="106165">DAYO DanceYoga </option>
+<option value="95535">DEEP STRETCHING </option>
+<option value="90049">Dětské kroužky </option>
+<option value="107485">DNS core a stabilita </option>
+<option value="104977">DNS PILATES </option>
+<option value="110025">FACE JÓGA </option>
+<option value="104685">FF MEDITATION </option>
+<option value="108224">FF Pilates Reformer </option>
+<option value="110099">FF Pilates Reformer (akce za 149,- Kč) </option>
+<option value="109971">FF Pilates Reformer CORE &amp; STABILITY </option>
+<option value="110127">FF Pilates Reformer FULL BODY </option>
+<option value="109970">FF Pilates Reformer GLUTES &amp; LEGS </option>
+<option value="109969">FF Pilates Reformer SCULPT </option>
+<option value="109973">FF Pilates Reformer STRETCH &amp; FLEXIBILITY </option>
+<option value="110060">FF Reformer Core &amp; Stability </option>
+<option value="110063">FF Reformer Full Body </option>
+<option value="110059">FF Reformer Glutes &amp; Legs </option>
+<option value="110058">FF Reformer Sculpt </option>
+<option value="110061">FF Reformer Strength </option>
+<option value="110062">FF Reformer Stretch &amp; Mobility </option>
+<option value="110000">FF RUNclub </option>
+<option value="109196">FF Workout Club </option>
+<option value="108489">FIGHTING </option>
+<option value="104931">FIT BALL </option>
+<option value="104936">FIT DANCE </option>
+<option value="104932">FIT PUMP </option>
+<option value="100066">FIT TRÉNINK </option>
+<option value="87534">FITBOX </option>
+<option value="103049">FULL BODY </option>
+<option value="71034">FYZIO JOGA </option>
+<option value="104941">FYZIO PILATES </option>
+<option value="105824">Halloweenské rhytmio </option>
+<option value="87570">HATHA JÓGA </option>
+<option value="78162">HIIT </option>
+<option value="109721">HYROX®️ </option>
+<option value="110134">HYROX®️ for Competitors </option>
+<option value="89701">JEMNÁ JÓGA </option>
+<option value="73764">JOGALATES </option>
+<option value="59911">JÓGA </option>
+<option value="77352">JUMP! </option>
+<option value="60548">JUMPING </option>
+<option value="89154">KICKBOX </option>
+<option value="72214">KONDIČNÍ BOX </option>
+<option value="59875">KRUHOVÝ TRÉNINK </option>
+<option value="72216">LADIES BOX </option>
+<option value="89991">LADIES DANCE </option>
+<option value="59909">LATINO DANCE </option>
+<option value="59902">Les Mills CORE®️ </option>
+<option value="91248">Les Mills Dance </option>
+<option value="59905">Les Mills Dance®️ </option>
+<option value="61120">Les Mills GRIT®️ATHLETIC </option>
+<option value="59901">Les Mills GRIT®️CARDIO </option>
+<option value="59980">Les Mills GRIT®️STRENGTH </option>
+<option value="96320">Les Mills PILATES </option>
+<option value="108225">Les Mills Reformer </option>
+<option value="110100">Les Mills Reformer (akce za 149,- Kč) </option>
+<option value="110064">Les Mills Reformer® </option>
+<option value="90856">Les Mills SHAPES </option>
+<option value="109936">Les Mills SHAPES (English) </option>
+<option value="85133">Les Mills SPRINT (CYCLING) </option>
+<option value="91249">Les Mills Strength development </option>
+<option value="59904">Les Mills TONE®️ </option>
+<option value="107338">Les Mills YOGA </option>
+<option value="110042">LM CEREMONY HYROX MAX®️ </option>
+<option value="110041">LM CEREMONY HYROX®️ </option>
+<option value="107339">LM YOGA BREATH </option>
+<option value="109045">LM YOGA HATHA </option>
+<option value="109044">LM YOGA VINYASA </option>
+<option value="104938">MAMINKY </option>
+<option value="98958">MOBILITA </option>
+<option value="85849">MOBILITA/FLEXIBILITA  </option>
+<option value="98965">MOBILITY + STRETCH YOGA </option>
+<option value="89675">MORNING FITBODY </option>
+<option value="100113">MORNING FLOW YOGA </option>
+<option value="86889">MORNING FULLBODY </option>
+<option value="59895">OUTDOOR RUN </option>
+<option value="96814">OUTDOOR RUNclub </option>
+<option value="106735">PARTY RIDE </option>
+<option value="59910">PILATES </option>
+<option value="105471">PILATES BURN </option>
+<option value="98957">Posilování středu těla </option>
+<option value="110015">POWER BASE </option>
+<option value="85680">POWER JÓGA </option>
+<option value="102244">POWER PILATES </option>
+<option value="59892">PROBLEM ZONES </option>
+<option value="106519">PROBLEM ZONES (ENGLISH) </option>
+<option value="86737">RANNÍ JÓGA </option>
+<option value="99608">RHYTHM DANCE </option>
+<option value="79621">RHYTMIO DANCE FITNESS </option>
+<option value="59907">RPM®️ ( CYCLING) </option>
+<option value="100067">SALSATION </option>
+<option value="110080">Saunové rituály </option>
+<option value="109987">SCULPT BARRE </option>
+<option value="101153">SCULPT PILATES </option>
+<option value="110026">SCULPT YOGA </option>
+<option value="109792">SILOVĚ-KONDIČNÍ TRÉNINK </option>
+<option value="101493">SLOW FLOW YOGA </option>
+<option value="86724">Smíškova metoda </option>
+<option value="90056">Smíškova metoda začátečníci </option>
+<option value="84491">Soukromá akce </option>
+<option value="100062">SPINNING </option>
+<option value="59881">STEP AEROBIC </option>
+<option value="104702">STEP INTERVAL </option>
+<option value="110153">STRENGTH TRAINING </option>
+<option value="109281">StressOut Workout </option>
+<option value="96741">Stretch &amp; Flex – Protáhni se do pohody </option>
+<option value="100112">STRETCH SLOW YOGA </option>
+<option value="71035">STRETCHING </option>
+<option value="99236">STRONG Nation ® </option>
+<option value="59876">TABATA </option>
+<option value="110040">THAI BOX </option>
+<option value="59878">TOTAL BODY WORKOUT </option>
+<option value="59886">TRX </option>
+<option value="107531">VIBE JUMPING </option>
+<option value="100111">VINYASA YOGA </option>
+<option value="107529">Women’s Mobility </option>
+<option value="105040">YOGA (ENGLISH) </option>
+<option value="87571">YOGA FLOW </option>
+<option value="59891">ZDRAVÁ ZÁDA </option>
+<option value="93587">Zdravá záda - Spinefitter </option>
+<option value="59908">ZUMBA </option>
+<option value="109492">ZUMBA + Lift™ </option>
+<option value="83219">ZUMBA TONING  </option>
+</select>
+<select id="calendar_instructor_select">
+<option value="">Všichni instruktoři</option>
+<option value="129915">. HOST</option>
+<option value="137003">.. HOST</option>
+<option value="143211">... HOST</option>
+<option value="57476">Aišmanová Martina</option>
+<option value="57477">Arnoldová Julie</option>
+<option value="57519">Aulík Hrubá Ivana</option>
+<option value="123534">Beránek Lukáš</option>
+<option value="122716">Berná Viktorie</option>
+<option value="95965">Bogač Vítězslav</option>
+<option value="124895">Brindza Pavol</option>
+<option value="144514">Danihelová Zuzana</option>
+<option value="145659">Dašková Hana</option>
+<option value="108427">Digrinová Martina</option>
+<option value="146112">Dohnalová Adéla</option>
+<option value="146113">Doutnáč Valchářová Kristýna</option>
+<option value="148147">Durkalo Anastasija</option>
+<option value="138740">eFitness Kacper</option>
+<option value="115935">Gáll Žofie</option>
+<option value="140770">Gebauerová Linda</option>
+<option value="134562">Glončáková Stella</option>
+<option value="121582">Goll Martin</option>
+<option value="145665">Gombalová Veronika</option>
+<option value="127621">Grebíková Kristýna</option>
+<option value="126001">Gyurics David</option>
+<option value="137986">Hadrbolcová Eliška</option>
+<option value="145663">Hanková Nikola</option>
+<option value="105112">Hloupá Martina EDEN FF</option>
+<option value="118643">Hnyková Andrea</option>
+<option value="132584">Holečková Martina</option>
+<option value="116809">Horká Petra</option>
+<option value="124959">Horník Štěpán</option>
+<option value="138326">Hráčková Aneta</option>
+<option value="134563">Hrubá Marina Martina</option>
+<option value="103970">Hrubešová Eva</option>
+<option value="57535">Hurníková Adéla</option>
+<option value="108895">Jančarová Barbora</option>
+<option value="147213">Jankovič Radovan</option>
+<option value="145561">Jarešová Klára</option>
+<option value="107425">Jindrová Zítková Kateřina</option>
+<option value="120309">Jirásková Petra</option>
+<option value="117610">Jiřištová Petra</option>
+<option value="145661">Jurek Marcel</option>
+<option value="57540">Justová Romana</option>
+<option value="147405">Kabat (Scanner) Michael</option>
+<option value="144515">Kahánek Martin</option>
+<option value="57549">Kloudová Nikola</option>
+<option value="121583">Kocián Aleš</option>
+<option value="146104">Koktová Martina</option>
+<option value="124058">Komolykh Olga</option>
+<option value="124361">Končitík Vojtěch</option>
+<option value="117062">Kopřivová Barbora</option>
+<option value="117832">Korseltová Marie</option>
+<option value="116810">Kovaříková Lucie</option>
+<option value="133777">Kroulíková Michaela</option>
+<option value="144504">Kršňák Jakub</option>
+<option value="123421">Krulišová Markéta</option>
+<option value="96798">Kubaščíková Petra</option>
+<option value="121811">Kubešová Martina</option>
+<option value="117738">Kudi Ekaterina</option>
+<option value="144509">Kuchařová Lucie</option>
+<option value="100602">Kujalová Klára VIN BBC</option>
+<option value="117026">Kutilová Kristýna</option>
+<option value="119070">Leusch Juergen</option>
+<option value="121825">Leuska Raul</option>
+<option value="147247">LM TEAM III</option>
+<option value="147248">LM TEAM IIII</option>
+<option value="126778">Macková Eliška</option>
+<option value="121826">Maierová Karolína</option>
+<option value="125455">Majerčáková Karin</option>
+<option value="123718">Malzerová Gremannota</option>
+<option value="115506">Marek Rássová Kristýna</option>
+<option value="141817">Matyášová Johana</option>
+<option value="144507">Mičaníková Tereza</option>
+<option value="121679">Moješčík Eunika</option>
+<option value="96808">Némethová Eva</option>
+<option value="116644">Nepustilová Adriana</option>
+<option value="135807">Nevrklová Ivana</option>
+<option value="144512">Nezhoda Tomáš</option>
+<option value="144516">Nguyen Manh Dat</option>
+<option value="127100">Nosková Izabela</option>
+<option value="123969">Orechovská Eliška</option>
+<option value="145658">Park Sandra</option>
+<option value="123414">Pařízková Michaela</option>
+<option value="145657">Patáková Alžběta</option>
+<option value="100605">Patras David BUT FF</option>
+<option value="122400">Pavlík Mauricio</option>
+<option value="111901">Peroutka Jan</option>
+<option value="146106">Pešl Šilerová Lucie</option>
+<option value="121750">Pitner Lukáš</option>
+<option value="124349">Pitrofová Pavla</option>
+<option value="144506">Potěšil Petr</option>
+<option value="145558">Prinzová Barbora</option>
+<option value="144636">Prokopová Tereza</option>
+<option value="115934">Pusztai Ladislav</option>
+<option value="121226">Radiměřská Silvie	</option>
+<option value="144508">Raed Glos Daniel</option>
+<option value="144202">Reihserová Lenka</option>
+<option value="98603">Rezek Jan</option>
+<option value="144379">Riedlová Denisa</option>
+<option value="145559">Rojková Lucia</option>
+<option value="118773">Ruzha Aleš</option>
+<option value="146105">Santrosyan Anna</option>
+<option value="147326">Scanner SoniaTest</option>
+<option value="124978">Sebíň Michal</option>
+<option value="122254">Schlehofer Josef</option>
+<option value="147831">Skřiváčková Barbora</option>
+<option value="123427">Slavíčková Veronika</option>
+<option value="143911">Srkalová Andrea</option>
+<option value="144503">Starý Dominik</option>
+<option value="121957">Stretavská Slávka</option>
+<option value="145560">Stříž Daniel</option>
+<option value="146901">Suchánek Hrušovská Ria</option>
+<option value="146902">Suchánek Ladislav</option>
+<option value="104119">Szczurková Nikola</option>
+<option value="126776">Šéblová Adéla</option>
+<option value="124161">Šebrle Erik</option>
+<option value="131976">Šilhánková Nikola</option>
+<option value="121584">Šíma Adam</option>
+<option value="117440">Škodáková Lucie</option>
+<option value="124896">Špinar Petr</option>
+<option value="117938">Špinková Veronika</option>
+<option value="119890">Štruplová Lucie</option>
+<option value="116844">Šulcová Nicola</option>
+<option value="116201">Švecová Hana</option>
+<option value="123431">Tesařová Mariana</option>
+<option value="137806">Test eFtiness Scanner</option>
+<option value="146968">test test</option>
+<option value="57754">Trnková Monika</option>
+<option value="130098">Uhlířová Kateřina</option>
+<option value="117740">Ulman Patrick</option>
+<option value="121231">Valkovičová Nikola</option>
+<option value="136964">Varmužová Simona</option>
+<option value="123814">Vašíčková Hana</option>
+<option value="100499">Vašutová Tereza</option>
+<option value="95452">Veselý Ondřej</option>
+<option value="143085">Veselý Ondřej F.</option>
+<option value="122909">Větrovská Michaela</option>
+<option value="126256">Vítková Romana</option>
+<option value="144502">Vlasatá Michaela</option>
+<option value="145656">Volín Jan</option>
+<option value="132587">Vosátková Zuzana</option>
+<option value="118729">Wurdák Jakub BUT FF</option>
+<option value="120875">Zacharová Lada</option>
+<option value="130931">Zenkl Bergová Anna</option>
+</select>
+<select id="calendar_room_select">
+<option value="">Všechny sály</option>
+<option value="6137">Arkády Pankrác terasa</option>
+</select>
+<select id="calendar_tags_select" multiple="multiple" title="Tag">
+<option value="">Všechny štítky</option>
+<option value="36">Advanced</option>
+<option value="38">Beginner</option>
+<option value="35">Body and mind</option>
+<option value="53">Boost endurance</option>
+<option value="52">Build strength</option>
+<option value="43">Cardio</option>
+<option value="42">Core</option>
+<option value="41">Cycling</option>
+<option value="44">Dance</option>
+<option value="46">Functional</option>
+<option value="54">Get flexible &amp; improve your mobility</option>
+<option value="50">Have fun &amp; stay motivated</option>
+<option value="39">HIIT</option>
+<option value="57">Improve heart health</option>
+<option value="37">Intermediate</option>
+<option value="48">Les Mills concept</option>
+<option value="51">Lose weight &amp; tone up</option>
+<option value="45">Martial arts</option>
+<option value="56">Move better every day</option>
+<option value="49">Non Les Mills concept</option>
+<option value="40">Others</option>
+<option value="59">Recover &amp; prevent injuries</option>
+<option value="58">Reduce stress &amp; feel good</option>
+<option value="47">Strength</option>
+<option value="55">Strengthen your core</option>
+<option value="4">Test</option>
+</select>
+</form>
+<a href="index.html" id="calendar_filters_clear" title="Vyčistit filtry">Vyčistit filtry »</a>
+</div>
+</div>
+<!-- filters end -->
+<script type="text/javascript">
+
+
+
+    $(document).ready(function () {
+
+        $("#calendar_type_select").change(function () {
+
+            window.location = "/calendar?type=" + $(this).val();
+
+        });
+
+        
+
+        $("#calendar_instructor_select").change(function () {
+
+            window.location = "/calendar?instructor=" + $(this).val();
+
+        });
+
+
+
+        $("#calendar_room_select").change(function () {
+
+            window.location = "/calendar?room=" + $(this).val();
+
+        });
+
+        
+
+       
+
+      
+
+
+
+        $("#calendar_tags_select").change(function () {
+
+            var selectedTags = $(this).val();
+
+            
+
+            // Check if "All Tags" (empty value) is in the selection
+
+            if (selectedTags && selectedTags.indexOf('') > -1) {
+
+                // "All Tags" was selected - clear all selections and navigate to clear URL
+
+                $(this).val(null);
+
+                window.location = "/calendar";
+
+                return;
+
+            }
+
+            
+
+            if (selectedTags && selectedTags.length > 0) {
+
+                var baseUrl = "/calendar?tag=";
+
+                var queryString = selectedTags.map(function(t) { return "tag=" + t; }).join("&");
+
+                var separator = baseUrl.indexOf('?') > -1 ? '&' : '?';
+
+                window.location = baseUrl + separator + queryString;
+
+            } else {
+
+                window.location = "/calendar";
+
+            }
+
+        });
+
+
+
+        //autocomplete dla instruktorow i nazw zajec
+
+        $('#calendar-search').autocomplete({
+
+            source: function (request, response) {
+
+                var url = $('#calendar-search').data("url");
+
+                return $.getJSON(url, { selectCompanyID: "", term: $('#calendar-search').val() }, response);
+
+            },
+
+            minLength: 3,
+
+            select: function (event, ui) {
+
+                $('#calendar-search').val(ui.item.label);
+
+                if (ui.item.type == '1') {
+
+                    $('#SearchInstructorIDs').val(ui.item.id);
+
+                    AddSearchIDs('SearchInstructor');
+
+                    $('#network_search_filter_form').submit();
+
+                }
+
+
+
+                if (ui.item.type == '2') {
+
+                    $('#SearchSpecializationIDs').val(ui.item.id);
+
+                    AddSearchIDs('SearchSpecialization');
+
+                    $('#network_search_filter_form').submit();
+
+                }
+
+            }
+
+        });
+
+
+
+        function AddSearchIDs(prefix) {
+
+            var values = $('#' + prefix + "IDs").val().split(',');
+
+            var container = $('#' + prefix + "IdContainer");
+
+            container.empty();
+
+            $.each(values, function (key, value) {
+
+                container.append('<input type="hidden" name="' + prefix + 'ID" value="' + value + '" />');
+
+            });
+
+        }
+
+
+
+        $('#calendar-search').keyup(function (e) {
+
+            if (e.which != 13) {
+
+                $(this).nextAll("input").val('');
+
+                $('[name="SearchSpecializationID"]').val('');
+
+                $('[name="SearchInstructorID"]').val('');
+
+            }
+
+        });
+
+
+
+        $('.print').click(function (e) {
+
+            e.preventDefault();
+
+        });
+
+
+
+        
+
+    });
+
+   
+
+</script>
+<div class="month_chooser">
+<a class="left" href="index.html" title="Listopad">«</a>
+<span>Prosinec</span>
+<a class="right" href="index.html" title="Leden">»</a>
+</div><!-- monthchooser end -->
+<div class="daysandprint">
+<a class="" href="index.html" title="Den">Den</a>
+<a class="active" href="index.html" title="Týden">Týden</a>
+<a class="" href="index.html" title="Přímka">Přímka</a>
+<a class="" href="index.html" title="Plán">Plán</a>
+</div><!-- daysandprint -->
+<div class="week_chooser">
+<a class="left" href="index.html" title="Předchozí">«</a>
+<span>
+
+       07.12.2026
+
+           do 
+
+           13.12.2026
+
+       
+
+  </span>
+<a class="right" href="index.html" title="Dále">»</a>
+</div><!-- week_chooser end -->
+<div class="overlay" id="OverlayEvent"><div class="popup_window" id="OverlayEventContent"></div></div>
+<div class="overlay" id="OverlayLogin"><div class="modal" id="OverlayLoginContent"></div></div>
+<div class="overlay" id="OverlayRegistration"><div class="modal" id="OverlayRegistrationContent"></div></div>
+<div class="overlay" id="payment-form-overlay"><div id="overlay-inner"></div></div>
+</section>
+<div id="scheduler">
+<div id="calendar-no-classes">
+<div class="button-wrapper">
+
+            Nelze zobrazit
+
+        </div>
+</div>
+<script type="text/javascript">
+
+    function openScheduleItem(item, memberID) {
+
+        $.get('/schedule/showoverlay', { schiid: item, returnUrl: window.location.pathname, memberID: memberID }, function (data) {
+
+            if (data == '') {
+
+                showErrorModal();
+
+                return;
+
+            }
+
+            $('#OverlayEventContent').html(data);
+
+            $(this).overlay({
+
+                target: "#OverlayEvent",
+
+                load: true,
+
+                fixed: false,
+
+                mask: { color: '#000', loadSpeed: 0, opacity: 0.9 },
+
+                onBeforeClose: function () {
+
+                    $('#OverlayLogin .close').click();
+
+                },
+
+                onBeforeLoad: function() { $('body').trigger('overlayReadyToLoad'); },
+
+                onLoad: function() { $('body').trigger('overlayLoaded'); }
+
+            });
+
+        })
+
+        .fail(function() {
+
+            showErrorModal();
+
+        });
+
+    }
+
+
+
+    $(document).ready(function () {
+
+        $(".event, .schedule-agenda-link, .schedule-item-link-wrap").click(function (e) {
+
+            if ($(this).attr('meta:id').length > 0) {
+
+                e.preventDefault();
+
+                openScheduleItem($(this).attr('meta:id'), null);
+
+            }           
+
+            if(clientEvent.callbackIsSet(clientEvent.showScheduleEventCallback) && $(this).hasClass('event') && $(this).attr('meta:id').length > 0){
+
+                var dataEvent = {};
+
+                dataEvent.eventName = $(this).find('.event_name').html();
+
+                dataEvent.eventId = $(this).attr('meta:id');
+
+                dataEvent.instructor = $(this).find('.instructor').html();
+
+                dataEvent.memberId = $('#clientEvent_memberID').val() ? $('#clientEvent_memberID').val() : '';
+
+                clientEvent._showScheduleEvent(dataEvent);
+
+            }
+
+        });
+
+
+
+        $('.scheduler-go-to-day').each(function () {
+
+            $(this).formatLink2(['day', 'view'], [$(this).attr('meta:date'), 'DayByHour']);
+
+        });
+
+
+
+        
+
+
+
+        $('.selectHistory').click(function () {
+
+            var url = "/Schedule/ShowHistory";
+
+            var childID = $("#ChildID").val();
+
+            if (childID != null && childID != undefined)
+
+                url += "?childID=" + childID;
+
+            $.get(url, function (data) {
+
+                $('#scheduler').parent().html(data);
+
+            });
+
+        })
+
+    });
+
+</script>
+</div>
+<div class="textcontent" id="calendar_downer_text">
+</div>
+<script type="text/javascript">
+
+
+
+    $(document).ajaxComplete(function () {
+
+        function showMoreOrLess(column_class) {
+
+            var showChar = 300;
+
+            var ellipsestext = "...";
+
+            var moretext = $('#show_less_more').data('show-more');
+
+            var lesstext = $('#show_less_more').data('show-less');
+
+            $('.calendar_main .popup_window '+column_class+' > p.event-description').each(function () {
+
+                var content = $(this).html();
+
+
+
+                if (content.length > showChar) {
+
+
+
+                    var c = content.substr(0, showChar);
+
+                    var h = content.substr(showChar, content.length - showChar);
+
+
+
+                    var html = c + '<span class="moreellipses">' + ellipsestext + '&nbsp;</span><span class="morecontent"><span>' + h + '</span>&nbsp;&nbsp;<a href="#" class="' + column_class + ' morelink">' + moretext + '</a></span>';
+
+
+
+                    $(this).html(html);
+
+                }
+
+
+
+            });
+
+
+
+            $(column_class+" .morelink").click(function () {
+
+                if ($(this).hasClass("less")) {
+
+                    $(this).removeClass("less");
+
+                    $(this).html(moretext);
+
+                } else {
+
+                    $(this).addClass("less");
+
+                    $(this).html(lesstext);
+
+                }
+
+                $(this).parent().prev().toggle();
+
+                $(this).prev().toggle();
+
+                return false;
+
+            });
+
+        }
+
+        showMoreOrLess('.left');
+
+        showMoreOrLess('.right');
+
+    });
+
+    $(function() {
+
+        $(document).on('click', '.schedule-print-button', function(e) {
+
+            e.preventDefault();
+
+
+
+            if (! $('body').hasClass('schedule-print-active')) {
+
+                var $schedulePrintHeader = $('.calendar_main').clone();
+
+                $schedulePrintHeader.hide().addClass('show-on-print').find('.filters').remove();
+
+
+
+                $('body').addClass('schedule-print-active');
+
+                $('#scheduler').prepend($schedulePrintHeader)
+
+            }
+
+            window.print();
+
+        });
+
+    });
+
+</script>
+</div>
+</div>
+</div><!-- innercontainer end -->
+</div><!-- container end -->
+<footer>
+<div class="container">
+<nav>
+<h3>Menu</h3>
+<ul>
+<li><a data-original-href="https://online.formfactory.cz/inside-club" href="#" title="Uvnitř klubu">Uvnitř klubu</a></li>
+<li><a data-original-href="https://online.formfactory.cz/index" href="#" title="Aktuality">Aktuality</a></li>
+<li><a data-original-href="https://online.formfactory.cz/step-contact-data?onlyRegister=true" href="#" title="Registrace">Registrace</a></li>
+<li><a data-original-href="https://online.formfactory.cz/buy-gift" href="#" title="Koupit dárek">Koupit dárek</a></li>
+<li><a href="index.html" title="Rozvrh">Rozvrh</a></li>
+<li><a href="../Login/SystemLogin/index.html" title="Spravovat svůj účet">Spravovat svůj účet</a></li>
+</ul>
+</nav>
+<address>
+<p class="h3">Kontakt</p>
+<p class="h2">Form Factory online</p>
+<p>Vinohradská 2405/190</p>
+<p>130 00 Praha</p>
+<p></p>
+<p><a href="mailto:" title=""></a></p>
+<p></p>
+</address>
+<div class="clr"></div>
+</div><!-- container end -->
+</footer>
+<aside class="advert">
+<div class="modulebox">
+<div class="moduleHtml">
+</div>
+<div class="moduleContent">
+</div>
+</div>
+<p>Hrdě podporován <a data-original-href="http://efitness.com" href="#" target="_blank">eFitness</a> - profesionální systém do obsluhy fitness klubů</p>
+</aside>
+<script>
+
+//select and hide
+
+window.addEventListener("load", function(){
+
+    var karnetboxs = document.getElementsByClassName('karnetbox');
+
+    var hashid = window.location.hash.substr(1);
+
+    for (var i = 0, len = karnetboxs.length; i < len; i++) {
+
+    	if(karnetboxs[i].getAttribute("meta:id") == hashid){
+
+  			karnetboxs[i].click();
+
+			if(karnetboxs[i].className.indexOf('active') > -1){
+
+				document.getElementById("select-ticket").style.display = "none";
+
+			}
+
+	break;
+
+    	}
+
+    }
+
+})
+
+/* health */
+
+$(window).load(function() {
+
+	$('.event_name').each(function(){
+
+	  text = $(this).text();
+
+	  if(text.indexOf('#Health') !== -1){
+
+		text = text.replace(" #Health", "");
+
+		$(this).text(text);
+
+		$(this).parent().addClass('health');
+
+	  }
+
+	});
+
+});
+
+</script>
+<script type="text/javascript">
+
+if(window.location.hash.substr(1) == 'display'){
+
+	var x = document.createElement("link");
+
+	x.setAttribute("rel", "stylesheet");
+
+	x.setAttribute("type", "text/css");
+
+	x.setAttribute("href", "../../assets/www.formfactory.cz/timetable/rozvrh-m_5b9ceb2f5f91.css");
+
+	document.head.appendChild(x);
+
+	var x = document.createElement("script");
+
+	x.setAttribute("type", "text/javascript");
+
+	x.setAttribute("src", "../../assets/www.formfactory.cz/timetable/rozvrh_5b9ceb2f5f91.js");
+
+	document.head.appendChild(x);
+
+}
+
+</script>
+<div class="fffooter"><a data-cc="show-preferencesModal" href="#" title="Nastavení cookies"><span class="cz">Nastavení cookies</span><span class="en">Cookies settings</span></a>
+<div class="cardfooter">
+<div class="socialicon"><a class="fb" data-original-href="https://www.facebook.com/formfactoryfitcenter/" href="#" rel="noopener" target="_blank"><span>Facebook </span></a><a class="ig" data-original-href="https://www.instagram.com/formfactoryfitness/" href="#" rel="noopener" target="_blank"><span>Instagram </span></a><a class="li" data-original-href="https://www.linkedin.com/company/form-factory-s-r-o/" href="#" rel="noopener" target="_blank"><span>LinkedIn </span></a><a class="yt" data-original-href="https://www.youtube.com/channel/UCh239S3PC9_tXOj1p60RZNQ" href="#" rel="noopener" target="_blank"><span>Youtube </span></a><a class="tt" data-original-href="https://www.tiktok.com/@formfactoryfitness" href="#" rel="noopener" target="_blank"><span>TikTok </span></a></div>
+<div class="cardsicon cz"><a class="visa" data-original-href="https://www.formfactory.cz/platby" href="#"><span>Visa </span></a><a class="visael" data-original-href="https://www.formfactory.cz/platby" href="#"><span>Visa Electron </span></a><a class="mastercard" data-original-href="https://www.formfactory.cz/platby" href="#"><span> MasterCard </span></a><a class="maestro" data-original-href="https://www.formfactory.cz/platby" href="#"><span>Maestro </span></a><a class="payu" data-original-href="https://www.formfactory.cz/platby" href="#"><span>PayU </span></a></div>
+<div class="cardsicon en"><a class="visa" data-original-href="https://www.formfactory.cz/en/payments/" href="#"><span>Visa </span></a><a class="visael" data-original-href="https://www.formfactory.cz/en/payments/" href="#"><span>Visa Electron </span></a><a class="mastercard" data-original-href="https://www.formfactory.cz/en/payments/" href="#"><span> MasterCard </span></a><a class="maestro" data-original-href="https://www.formfactory.cz/en/payments/" href="#"><span>Maestro </span></a><a class="payu" data-original-href="https://www.formfactory.cz/en/payments/" href="#"><span>PayU </span></a></div>
+</div>
+<div class="langfooter">
+<ul>
+<li class="cz"><a class="change-language-link" href="#" meta:lang="en-GB" title="English"><img alt="" src="../../assets/www.formfactory.cz/wp-content/plugins/sitepress-multilingual-cms/res/flags/en.png"/><span lang="en">English</span></a></li>
+<li class="en"><a class="change-language-link" href="#" meta:lang="cs-CZ" title="Česky"><img alt="" src="../../assets/www.formfactory.cz/wp-content/plugins/sitepress-multilingual-cms/res/flags/cs.png"/><span lang="cs">Česky</span></a></li>
+</ul>
+</div>
+</div>
+<div class="footerlast cz"><div><p>© Form Factory Všechna práva vyhrazena.</p><p>Provozováno společností <a data-original-href="http://efitness.com" href="#" target="_blank">eFitness</a> - profesionální systém obsluhy fitness klubů</p></div></div>
+<div class="footerlast en"><div><p>© Form Factory All rights reserved.</p><p>Proudly Powered by <a data-original-href="http://efitness.com" href="#" target="_blank">eFitness</a> Club Management Software</p></div></div>
+<script type="text/javascript">
+
+    $(function(){
+
+        if ($('.karnetbox .header').length) {
+
+            $('.karnetbox .header').matchHeight();
+
+        }
+
+    });
+
+</script>
+</body>
+</html>

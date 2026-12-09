@@ -1,8 +1,6 @@
 from pathlib import Path
 from urllib.parse import urlparse
-from threading import Lock
 from hashlib import sha256
-from urllib.parse import urlparse
 import asyncio
 from playwright.async_api import async_playwright
 
@@ -11,7 +9,6 @@ OUTPUT = Path("formfactory")
 ASSETS = OUTPUT / "assets"
 
 downloaded = set()
-download_lock = Lock()
 
 RESOURCE_TYPES = {
     "stylesheet",
@@ -75,27 +72,43 @@ async def download_page(browser, semaphore, url):
         page.on("response", on_response)
 
         try:
-            path = urlparse(url).path.strip("/")
-            directory = OUTPUT / path
+            parsed = urlparse(url)
+            path = parsed.path.strip("/")
+            directory = OUTPUT / parsed.netloc / path
 
             directory.mkdir(parents=True, exist_ok=True)
 
-            await page.goto(
+            # await page.goto(
+            #     url,
+            #     wait_until="load",
+            #     timeout=60000
+            # )
+
+            # await page.wait_for_timeout(2000)
+
+            # html = await page.content()
+
+            response = await page.goto(
                 url,
                 wait_until="load",
                 timeout=60000
             )
 
+            if response is None:
+                raise RuntimeError(f"No response received for {url}")
+
             await page.wait_for_timeout(2000)
 
-            html = await page.content()
+            html = await response.text()
 
             (directory / "index.html").write_text(
                 html,
                 encoding="utf-8"
             )
 
-            print(f"[PAGE] {url}")
+            (directory / "page-url.txt").write_text(page.url, encoding="utf-8")
+
+            print(f"[PAGE] {url} -> {page.url}")
 
         except Exception as e:
             print(f"[ERROR] {url}: {e}")

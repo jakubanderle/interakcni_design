@@ -2,21 +2,36 @@ import argparse
 import os
 import re
 import shutil
+import subprocess
 import hashlib
 import json
+import requests
+from time import perf_counter
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit, quote
 from collections import Counter
 from bs4 import BeautifulSoup
 
-BASE = 'https://www.formfactory.cz/'
 TRACKING = re.compile(r'googletagmanager|google-analytics|doubleclick|facebook\.net|hotjar|clarity\.ms|onesignal|activehosted|recaptcha|gstatic\.com/recaptcha|bat\.bing|loader\.form-factory\.u(?:l)?tima\.dev', re.I)
 GTM_LOADER = re.compile(r'\(function\s+loadGtmOnce\s*\(\s*\)\s*\{.*?\}\s*\)\s*\(\s*\)\s*;', re.S)
 ASSET_URL = re.compile(r'''https?://[^\s"'<>\\]+?\.(?:jpg|jpeg|png|webp|gif|svg|css|js|woff2?)(?:\?[^\s"'<>\\]*)?(?=[\s"'<>\\]|$)''', re.I)
 
 
+# Navigation aliases for routes whose destination is already downloaded.
+NAVIGATION_ALIASES = {
+    ('online.formfactory.cz', '/zone'):
+        ('online.formfactory.cz', '/Login/SystemLogin'),
+}
+
+
 def main():
+    started = perf_counter()
+    def log(message):
+        print(f'[{perf_counter() - started:8.2f}s] {message}', flush=True)
+
     parser = argparse.ArgumentParser()
+    parser.add_argument('--no-redirect-check', action='store_true')
+    parser.add_argument('--refresh-redirects', action='store_true', help='Ignore existing redirect cache')
     parser.add_argument('source', nargs='?', default='formfactory')
     parser.add_argument('output', nargs='?', default='offline')
     args = parser.parse_args()
@@ -24,19 +39,75 @@ def main():
     out = Path(args.output).resolve()
     if not src.is_dir() or out.exists() or src in out.parents:
         raise SystemExit('Source must exist; output must be a new directory outside source.')
+    log('[COPY] Copying source files...')
     shutil.copytree(src, out, ignore=shutil.ignore_patterns(
         'www.youtube.com', 'www.youtube-nocookie.com',
         'www.googletagmanager.com', 'loader.form-factory.utima.dev',
         'loader.form-factory.ultima.dev'))
+    log('[INDEX] Indexing fonts and pages...')
     missing = Counter()
     stats = Counter()
     aliases = {}
-    for f in (out / 'assets' / 'fonts.bunny.net').rglob('css*'):
+    for f in (f for domain in ('fonts.bunny.net', 'fonts.googleapis.com')
+              for f in (out / 'assets' / domain).rglob('css*')):
         if f.is_file() and not f.suffix:
             target = f.with_name(f.name + '.css')
             if not target.exists():
                 f.rename(target)
             aliases[f] = target
+
+    pages = {}
+    for page_file in sorted(out.glob('*/**/index.html')):
+        parts = page_file.relative_to(out).parts
+        if parts[0] == 'assets':
+            continue
+        path = '/' + '/'.join(parts[1:-1])
+        pages[(parts[0].lower(), path.rstrip('/'))] = page_file
+        metadata = page_file.with_name('page-url.txt')
+        if metadata.is_file():
+            effective = urlsplit(metadata.read_text(encoding='utf-8').strip())
+            pages.setdefault((effective.netloc.lower(), effective.path.rstrip('/')), page_file)
+
+    cache_file = src / 'redirects.json'
+    redirects = json.loads(cache_file.read_text(encoding='utf-8')) if cache_file.exists() and not args.refresh_redirects else {}
+    allowed = {host for host, _ in pages}
+    session = requests.Session()
+    attempted = set()
+
+    def resolve_redirect(u):
+        key = u._replace(query='', fragment='').geturl()
+        if key in redirects:
+            return redirects[key]
+        if args.no_redirect_check or u.scheme not in ('http', 'https') or u.netloc.lower() not in allowed:
+            return None
+        if key in attempted:
+            return None
+        attempted.add(key)
+        redirects[key] = None
+        current = key
+        try:
+            for _ in range(8):
+                log(f'[REDIRECT] {current}')
+                stats['redirect_requests'] += 1
+                with session.head(current, allow_redirects=False, timeout=5) as response:
+                    location = response.headers.get('Location')
+                    if response.status_code not in (301, 302, 303, 307, 308) or not location:
+                        if response.status_code < 400:
+                            redirects[key] = current
+                        elif response.status_code not in (404, 410):
+                            redirects.pop(key, None)
+                        return redirects.get(key)
+                    current = urljoin(current, location)
+                    parsed = urlsplit(current)
+                    if parsed.scheme not in ('http', 'https') or parsed.netloc.lower() not in allowed:
+                        return None
+                    if (parsed.netloc.lower(), parsed.path.rstrip('/')) in pages:
+                        redirects[key] = current
+                        return current
+        except requests.RequestException:
+            stats['redirect_check_errors'] += 1
+            redirects.pop(key, None)  # Retry transient failures on a future run.
+        return None
 
     def local(raw, origin, file, nav=False):
         if not raw or raw.startswith(('#', 'data:', 'blob:', 'mailto:', 'tel:', 'javascript:')):
@@ -44,10 +115,23 @@ def main():
         u = urlsplit(urljoin(origin, raw))
         path = u.path.lstrip('/')
         target = None
-        if nav and u.netloc in ('www.formfactory.cz', 'formfactory.cz'):
-            t = out / path / 'index.html'
-            if t.is_file():
-                target = t
+        if nav:
+            target = pages.get((u.netloc.lower(), u.path.rstrip('/')))
+            if target is None:
+                alias = NAVIGATION_ALIASES.get((u.netloc.lower(), u.path.rstrip('/')))
+                if alias is not None:
+                    target = pages.get(alias)
+                    if target is not None:
+                        stats['navigation_aliases'] += 1
+            if target is None and u.netloc.lower() == 'formfactory.cz':
+                target = pages.get(('www.formfactory.cz', u.path.rstrip('/')))
+        if nav and target is None:
+            redirected = resolve_redirect(u)
+            if redirected:
+                destination = urlsplit(redirected)
+                target = pages.get((destination.netloc.lower(), destination.path.rstrip('/')))
+                if target is not None:
+                    stats['navigation_redirects'] += 1
         if target is None:
             t = out / 'assets' / u.netloc / path
             if u.query:
@@ -71,25 +155,18 @@ def main():
         s = re.sub(r'''url\(\s*(['"]?)(.*?)\1\s*\)''', lambda m: 'url("' + local(m[2], origin, file) + '")', s, flags=re.I)
         return re.sub(r'''(@import\s+)(['"])(.*?)\2''', lambda m: m[1] + '"' + local(m[3], origin, file) + '"', s, flags=re.I)
 
+    log('[BUILD] Bundling mocks...')
     api = out / 'offline-api.js'
-    api.write_text('''// Synthetic responses; edit these handlers to simulate other states.
-window.get = async function(url) { console.log('GET:', url); const u=new URL(url, 'https://www.formfactory.cz/'); console.warn('Mock GET',u.pathname); if(u.pathname.endsWith('json-club.php')) return u.searchParams.has('clubid') ? {ID:u.searchParams.get('clubid'),type:[],slug:''} : []; throw Error('Unmocked GET: '+u.pathname); };
-window.post = async function(url,body) { console.log('POST:', url, body); const b=body instanceof FormData || body instanceof URLSearchParams ? body : new URLSearchParams(body); if(b.has('getdate')) return '<option value="2027-01-15">15. 1. 2027</option>'; if(b.has('gettime')) return '<option value="10:00">10:00</option>'; return 'true'; };
-window.fetch = async function(url,options={}) { console.log('FETCH:', url, options); const method=(options.method||'GET').toUpperCase(); const data=method==='GET'?await get(url):await post(url,options.body); return new Response(typeof data==='string'?data:JSON.stringify(data),{status:200}); };
-document.addEventListener('submit',e=>{e.preventDefault();},true);
-function blockedNavigation(event) {
-    const link = event.target.closest('a[data-original-href]');
-    if (!link) return;
-    event.preventDefault();
-    event.stopImmediatePropagation();
-    const url = link.dataset.originalHref;
-    console.warn('[OFFLINE] Unresolved navigation:', url);
-    alert('[OFFLINE] Unresolved navigation:\\n' + url);
-}
-document.addEventListener('click', blockedNavigation, true);
-document.addEventListener('auxclick', blockedNavigation, true);
-''', encoding='utf-8')
+    mocks = Path(__file__).resolve().parent / 'mocks'
+    npx = shutil.which('npx.cmd' if os.name == 'nt' else 'npx')
+    if not npx:
+        raise SystemExit('Node.js and npm are required to bundle mocks.')
+    subprocess.run([npx, '--no-install', 'esbuild', str(mocks / 'offline-api.js'),
+                    '--bundle', '--format=iife', '--platform=browser',
+                    '--loader:.png=dataurl',
+                    '--outfile=' + str(api)], check=True, cwd=mocks.parent)
 
+    log('[JS] Removing tracking loaders...')
     for f in out.rglob('cookieconsent-config*.js'):
         content = f.read_text(encoding='utf-8', errors='replace')
         content, count = GTM_LOADER.subn('', content)
@@ -99,21 +176,36 @@ document.addEventListener('auxclick', blockedNavigation, true);
         elif 'loadGtmOnce' in content:
             stats['gtm_loader_unmatched'] += 1
 
+    log('[CSS] Processing stylesheets...')
     for f in out.rglob('*.css'):
         parts = f.relative_to(out).as_posix().split('/', 2)
         if len(parts) == 3 and parts[0] == 'assets':
             path = re.sub(r'_[0-9a-f]{12}(?=\.[^.]+$)', '', parts[2])
-            if parts[1] == 'fonts.bunny.net' and path == 'css.css':
-                path = 'css'
+            if parts[1] in ('fonts.bunny.net', 'fonts.googleapis.com') and path in ('css.css', 'css2.css'):
+                path = path[:-4]
             f.write_text(css(f.read_text(encoding='utf-8', errors='replace'), 'https://' + parts[1] + '/' + path, f), encoding='utf-8')
             stats['css'] += 1
 
-    for f in out.rglob('*.html'):
+    html_files = sorted(f for f in out.rglob('*.html')
+                        if len(f.relative_to(out).parts) >= 2
+                        and f.relative_to(out).parts[0] != 'assets')
+    log(f'[HTML] Processing {len(html_files)} pages...')
+    for i, f in enumerate(html_files, 1):
+        log(f'[HTML {i}/{len(html_files)}] {f.relative_to(out)}')
         rel = f.relative_to(out).as_posix()
-        origin = BASE + rel.removesuffix('index.html')
+        parts = f.relative_to(out).parts
+        if len(parts) < 2 or parts[0] == 'assets':
+            continue
+        metadata = f.with_name('page-url.txt')
+        origin = ('https://' + rel.removesuffix('index.html'))
+        if metadata.is_file():
+            origin = metadata.read_text(encoding='utf-8').strip()
         soup = BeautifulSoup(f.read_text(encoding='utf-8', errors='replace'), 'html.parser')
         if not soup.head:
             continue
+        base_tag = soup.find('base', href=True)
+        if base_tag:
+            origin = urljoin(origin, base_tag['href'])
         for tag in list(soup.find_all(True)):
             if tag.name is None:
                 continue
@@ -164,20 +256,58 @@ document.addEventListener('auxclick', blockedNavigation, true);
                 tag.string.replace_with(ASSET_URL.sub(lambda m: local(m.group(0), origin, f), str(tag.string)))
             if tag.name == 'form':
                 tag['data-original-action'] = tag.get('action', '')
-                tag['action'] = '#'
             if tag.name == 'iframe':
                 tag['data-original-src'] = tag.get('src', '')
                 tag['src'] = 'about:blank'
+        # Replace the remote Maps loader with the already bundled adapter.
+        for inline in soup.find_all('script', src=False):
+            code = str(inline.string or '')
+            if '__formFactoryMapsReady' not in code:
+                continue
+            code, count = re.subn(
+                r'const script = document\.createElement\(["\']script["\']\);\s*script\.src = `https://maps\.googleapis\.com/maps/api/js[^`]*`;.*?document\.head\.appendChild\(script\);',
+                'window[callbackName]();', code, flags=re.S)
+            if not count:
+                raise RuntimeError(f'Google Maps loader not matched: {f}')
+            code = re.sub(r'const GOOGLE_MAPS_API_KEY = [^;]+;', 'const GOOGLE_MAPS_API_KEY = "leaflet";', code)
+            inline.string.replace_with(code)
+            stats['leaflet_maps'] += count
+        leaflet_css = api.with_suffix('.css')
+        if leaflet_css.is_file():
+            soup.head.append(soup.new_tag('link', rel='stylesheet', href=os.path.relpath(leaflet_css, f.parent).replace(os.sep, '/')))
+        origin_script = soup.new_tag('script')
+        origin_script.string = 'window.OFFLINE_ORIGIN = ' + json.dumps(origin).replace('<', '\\\\u003c') + ';'
         script = soup.new_tag('script', src=os.path.relpath(api, f.parent).replace(os.sep, '/'))
         soup.head.insert(0, script)
+        soup.head.insert(0, origin_script)
         meta = soup.new_tag('meta')
         meta['http-equiv'] = 'Content-Security-Policy'
-        meta['content'] = "default-src 'self' file: data: blob:; script-src 'self' file: 'unsafe-inline' 'unsafe-eval' blob:; style-src 'self' file: 'unsafe-inline'; connect-src 'none'; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'"
+        meta['content'] = (
+            "default-src 'self' file: data: blob:; "
+            "script-src 'self' file: 'unsafe-inline' 'unsafe-eval' blob: "
+                "https://*.googleapis.com https://*.gstatic.com; "
+            "style-src 'self' file: 'unsafe-inline' "
+                "https://fonts.googleapis.com; "
+            "img-src 'self' file: data: blob: "
+                "https://*.googleapis.com https://*.gstatic.com "
+                "https://*.google.com https://basemaps.cartocdn.com; "
+            "font-src 'self' file: data: https://fonts.gstatic.com; "
+            "connect-src https://*.googleapis.com "
+                "https://*.gstatic.com https://*.google.com; "
+            "worker-src 'self' blob:; "
+            "form-action 'none'; "
+            "frame-src 'none'; "
+            "object-src 'none'; "
+            "base-uri 'none'"
+        )
         soup.head.insert(0, meta)
         f.write_text(str(soup), encoding='utf-8')
         stats['html'] += 1
+    log('[REPORT] Saving reports...')
     (out / 'offline-report.json').write_text(json.dumps({'processed': dict(stats), 'unresolved': dict(missing.most_common())}, ensure_ascii=False, indent=2), encoding='utf-8')
-    print(stats, 'Unresolved URLs:', len(missing))
+    cache_file.write_text(json.dumps(redirects, ensure_ascii=False, indent=2), encoding='utf-8')
+    session.close()
+    log(f'[DONE] {stats}; Unresolved URLs: {len(missing)}')
 
 
 if __name__ == '__main__':

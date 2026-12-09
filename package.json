@@ -1,0 +1,8 @@
+{
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  },
+  "dependencies": {
+    "leaflet": "^1.9.4"
+  }
+}

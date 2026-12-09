@@ -1,0 +1,44 @@
+:root {
+/* Logowanie systemowe */
+	--logo-height: ;
+	--logo-width: ;
+    /* rgba(255, 255, 255, 0.8) - Tło */
+    /*--background-image-loginpage: rgba(255, 255, 255, 0.8); /* can be color, can be color + url to background image */
+    /* rgba(162, 7, 46, 0.82) - Tło formularza  */
+    --color-loginpage-box-background: rgba(162, 7, 46, 0.82);
+    /* #000000 - Ramka formularza */
+    --color-loginpage-box-border: #000000;
+    /* rgba(255, 255, 255, 0.8) - Linki */
+    --color-loginpage-link: rgba(255, 255, 255, 0.8);
+    --color-loginpage-link-hover: rgba(255, 255, 255, 0.8); /* maybe add variable @admin */
+	
+	/* inherit from styles.css */
+	/* Button tło */
+	--color-loginpage-button-background: #a2072e;
+	/* Button tło hover */
+	--color-loginpage-button-background-hover: rgba(225, 17, 70, 0.86);
+
+/* POLA DLA V1 */
+
+	/* STRONA LOGOWANIA */
+	/* Tekst, labele */
+	--color-loginpage: #030303; /* default: #000000 */
+	/* Input tekst */
+	--color-loginpage-input: #060606; /* default: #000 */
+	/* Input border */
+	--color-loginpage-input-border: #a9a7a7; /* default: #979797 */
+	/* Input aktywny border */
+	--color-loginpage-input-border-focus: #ab0730; /* default: #a2072e */
+	/* Input tło */
+	--color-loginpage-input-background: #fff6f6; /* default: transparent or rather #fff */
+	/* Input aktywny tło */
+	--color-loginpage-input-background-focus: #fffcfc; /* default: transparent or rather #fff */
+}
+
+.system-login .logo {
+	background:  no-repeat center center;
+}
+
+.system-login-body {
+    background: rgba(255, 255, 255, 0.8) url("img/bgtlo.jpg") no-repeat center fixed;
+}
