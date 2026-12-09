@@ -1,0 +1,41 @@
+.karnetbox .header p.anchoring-price,
+.personal-training-box .header p.anchoring-price,
+.service-price-block .anchoring-price,
+#registration-summary #right-col .anchoring-price,
+#buy-training-summary #summary-anchoring-price {
+    font-size: 0.75em;
+    font-weight: normal;
+    line-height: 1.4;
+    letter-spacing: normal;
+    text-transform: none;
+    white-space: normal;
+    border: 0;
+    clear: both;
+    color: #aaa;
+    color: color-mix(in srgb, currentColor 95%, black);
+}
+
+#registration-summary #right-col .anchoring-price,
+#buy-training-summary #summary-anchoring-price {
+    display: block;
+}
+
+.karnetbox .header p.anchoring-price,
+.personal-training-box .header p.anchoring-price {
+    color: #b3b3b3;
+    color: color-mix(in srgb, var(--color-ticket-box-header, currentColor) 95%, black);
+}
+
+.karnetbox:hover .header p.anchoring-price,
+.personal-training-box:hover .header p.anchoring-price {
+    color: color-mix(in srgb, var(--color-ticket-box-header-hover, currentColor) 95%, black);
+}
+
+.karnetbox.active .header p.anchoring-price,
+.personal-training-box.active .header p.anchoring-price {
+    color: color-mix(in srgb, var(--color-ticket-box-header-active, currentColor) 95%, black);
+}
+
+.anchoring-price-margin-bottom {
+  margin-bottom: 0.75em;
+}

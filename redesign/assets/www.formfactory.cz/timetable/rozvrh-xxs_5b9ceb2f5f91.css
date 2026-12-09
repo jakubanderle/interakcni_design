@@ -1,0 +1,308 @@
+@import url("https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;700&display=swap");
+* {font-family: 'Roboto Condensed', sans-serif !important;}
+body header, body nav, body #calendar_header_right, body #calendar_registered_meetings, body .daysandprint, body footer, body .filters, body .month_chooser,body .week_chooser, #calendar_downer_text {
+    display: none;
+}
+#widecontainer {
+    max-width: 1080px;
+}
+body {
+    background: #565656 url("https://www.formfactory.cz/timetable/timetable_03.jpg") 50% 0%;
+    background-size: 1080px auto !important;
+}
+body #widecontainer {
+}
+
+body #innercontainer {
+    text-transform: uppercase;
+    text-align: right;
+    width: 1040px;
+    /height: 1900px;
+    left: 430px;
+    top: -430px;
+}
+
+body td {
+    border-color: #fff !important;
+}
+
+.calendar_header {
+    width: 100%;
+}
+
+.calendar_header h1:before {
+    content: "Rozvrh cvi\010D en\00ED " !important;
+    color: #FFF !important;
+    font-size: 38px !important;
+    width: 0px;
+    /* height: 0px; */
+    line-height: 42px;
+    font-weight: bold !important;
+    /* clear: both; */
+    position: relative;
+    margin: 0;
+    font-family: 'Roboto Condensed', sans-serif !important;
+    /* display: block !important; */
+    width: auto;
+}
+.calendar_header h1:after {
+    content: "/ timetable";
+    color: #B2B2B2 !important;
+    font-size: 38px;
+    width: 0px;
+    /* height: 0px; */
+    line-height: 42px;
+    font-weight: bold;
+    text-indent: 0 !important;
+    left: 0 !important;
+}
+
+body td div.event {
+    height: 50px !important;
+    min-height: 50px !important;
+    /* border-bottom: 1px solid #e6e6e6; */
+}
+
+body .calendar_header:after {
+    content: "";
+    width: 160px;
+    height: 80px;
+    background: url("logo_ff_white_main.svg") no-repeat center center transparent;
+    background-size: contain;
+    vertical-align: middle;
+    display: block;
+    float: right;
+    position: absolute;
+    top: 10px;
+    right: 0;
+}
+
+body .calendar_header {
+    padding: 20px 0px 0px 0px;
+    margin: 0;
+    background: transparent none !important;
+    position: relative;
+}
+#scheduler {
+    background: transparent none !important;
+}
+td, body td div.event {
+    border: none !important;
+}
+.calendar_main:before {
+    content: none;
+}
+h1 {
+    color: #FFF !important;
+    overflow: hidden;
+    line-height: 0 !important;
+    font-size: 0 !important;
+    width: auto !important;
+    /* clear: both; */
+    float: left;
+    background: transparent !important;
+    border: none !important;
+    white-space: nowrap;
+    margin: 0 !important;
+    padding: 14px 0 !important;
+}
+.calendar_table .event {/* box-shadow: 0 2px 2px 0px rgb(0 0 0 / 0.3); */padding: 6px 5px 6px;}
+.calendar_table_weekcascading tbody tr td {
+    padding: 10px 10px 0 0;
+}
+.calendar_table .event:before {
+    content: "";
+    background: #000000;
+    display: block;
+    position: absolute;
+    left: 3px;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    z-index: 1;
+}
+.calendar_table .event span, .calendar_table .event p {
+    position: relative;
+    z-index: 2;
+    color: #FFF;
+    padding-left: 10px;
+    text-align: left;
+    text-transform: none;
+}
+.calendar_table .event .eventlength {
+    font-size: 16px;
+    font-weight: bold;
+    color: #B2B2B2 !important;
+}
+.event_name {
+    font-size: 16px !important;
+    line-height: 19px !important;
+    display: block;
+    /* display: -webkit-box; */
+    /* -webkit-line-clamp: 2; */
+    /* -webkit-box-orient: vertical; */
+    overflow: hidden;
+    text-overflow: ellipsis;
+    height: 19px;
+    position: relative;
+    width: 100%;
+    padding: 0 10px !important;
+    white-space: nowrap;
+    position: absolute !important;
+    top: 26px;
+}
+.eventlength span {
+    font-size: 11px;
+    font-weight: bold;
+    color: #B2B2B2 !important;
+    padding: 0 !important;
+}
+.calendar_table .event span.availability {
+    display: none;
+}
+.calendar_table .event .room {
+    position: absolute;
+    top: 11px;
+    right: 10px;
+    color: #B2B2B2 !important;
+    max-width: 60px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.calendar_table thead tr{
+    background: transparent none !important;
+}
+.calendar_table thead tr td{
+    text-align: left;
+    position: relative;
+    font-size: 16px !important;
+    font-weight: bold;
+    color: #FFF !important;
+    padding: 0 10px 5px 0 !important;
+}
+.calendar_table thead tr td a{
+    color: #FFF !important;
+    display: block;
+    padding: 5px 10px 5px 15px;
+    border-left: none;
+}
+.calendar_table thead tr td.current, .nedele.current{
+    background-color: transparent;
+}.calendar_table thead tr td.current a, .nedele.current{
+    color: #FFF !important;
+    background-color: rgba(255, 255, 255, 0.3);
+    border-left: none;
+}
+.calendar_table thead tr td:before, .calendar_table .event.nedele:before {
+    content: "";
+    display: block;
+    position: absolute;
+    left: 0px;
+    width: 3px;
+    bottom: 5px;
+    top: 0;
+    background-color: #fff;
+}
+.calendar_table thead tr td a:after{
+    content: "-";
+    display: block;
+    text-transform: uppercase;
+    color: #B2B2B2 !important;
+}
+.calendar_table thead tr td:nth-child(1) a:after{
+    content: "Monday";
+    display: block;
+}
+.calendar_table thead tr td:nth-child(2) a:after{
+    content: "Tuesday";
+    display: block;
+}
+.calendar_table thead tr td:nth-child(3) a:after{
+    content: "Wednesday";
+    display: block;
+}
+.calendar_table thead tr td:nth-child(4) a:after{
+    content: "Thursday";
+    display: block;
+}
+.calendar_table thead tr td:nth-child(5) a:after{
+    content: "Friday";
+    display: block;
+}
+.calendar_table thead tr td:nth-child(6) a:after{
+    content: "saturday";
+    display: block;
+}
+.calendar_table thead tr td:nth-child(7) a:after{
+    content: "Sunday";
+    display: block;
+}
+.textcontent a {
+    display: none;
+}
+.textcontent p {
+    text-align: center !important;
+    background: white !important;
+    color: black !important;
+    font-weight: bold;
+    position: relative;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 5px !important;
+}
+.textcontent a {
+    display: none !important;
+}
+.textcontent {
+    position: absolute;
+    top: -20px;
+    left: 0;
+    width: 100%;
+    padding: 0 !important;
+}
+.nedele {
+    padding-top: 5px !important;
+}
+.nedele span {
+    text-align: left;
+    position: relative;
+    font-size: 16px;
+    font-weight: bold;
+    color: #FFF !important;
+    padding: 0 10px 0px 0;
+    display: block;
+    text-transform: uppercase !important;
+}
+.nedele span:nth-child(2) {
+    color: #b2b2b2 !important;
+}
+.event_kind, .replacement-bar {
+    position: absolute !important;
+    top: 0;
+    right: 0;
+    width: auto !important;
+    background-color: #89898a !important;
+    border-radius: 0;
+    padding: 2px 5px !important;
+    line-height: 10px !important;
+    font-size: 10px;
+}
+.calendar_table .event.health:before {
+    background-image: url("https://www.formfactory.cz/timetable/icon-healthy.png");
+    background-size: 24px auto;
+    background-repeat: no-repeat;
+    background-position: 100% 100%;
+}
+.bannertour {
+	display: none !important;
+}
+#cc--main, #cc-main, #cc_div {
+	display: none !important;
+}
+.footerlast, .fffooter, .fb_dialog, #fb-root, #fb-root * {
+	display: none !important;
+}
+form[action*="activehosted.com"] {
+    display: none !important;
+}
