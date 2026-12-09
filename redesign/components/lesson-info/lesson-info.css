@@ -1,0 +1,54 @@
+lesson-info {
+    display: block;
+}
+
+.lesson-info {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border: 3px solid white;
+    border-radius: 6px;
+    overflow: hidden;
+    margin: 40px 0 60px;
+}
+
+.lesson-info > div {
+    padding: 18px 40px;
+}
+
+.lesson-info > div:nth-child(-n+2) {
+    border-right: 1px solid white;
+}
+
+.lesson-goal {
+    grid-column: 1 / -1;
+    border-top: 1px solid white;
+}
+
+.lesson-difficulty {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.lesson-difficulty img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+}
+
+/* Mobile layout */
+@media (max-width: 600px) {
+    .lesson-info {
+        grid-template-columns: 1fr;
+    }
+
+    .lesson-info > div {
+        padding: 15px 20px;
+        border-right: none;
+        border-bottom: 1px solid white;
+    }
+
+    .lesson-info > div:last-child {
+        border: none;
+    }
+}
