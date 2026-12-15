@@ -36,3 +36,24 @@ Transformace:
 # output ./offline - nesmi existovat
 python transformer.py
 ```
+
+## Kosik
+
+Pro funkcni kosik je potreba do stazenych souboru pridat:
+
+- `kosik.formfactory.cz\koupit\registrace\index.html`
+- `kosik.formfactory.cz\koupit\registrace\page-url.txt`
+
+Obsah `index.html` ziskat z devtools (je tam nejakej check a neda se to stahnout automaticky)
+a obsah `page-url.txt`:
+
+```
+https://kosik.formfactory.cz/koupit/2678/100039/registrace
+```
+
+A potom presunout
+
+- `kosik.formfactory.cz\koupit\2678\100039\index.html`
+- `kosik.formfactory.cz\koupit\2678\100039\page-url.txt`
+
+do: `kosik.formfactory.cz\koupit\*`

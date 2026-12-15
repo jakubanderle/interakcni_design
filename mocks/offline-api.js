@@ -1,3 +1,5 @@
+localStorage.removeItem("cachedJSONDatacs");
+
 import { clubs } from "./clubs.js";
 import "./google-maps-adapter.js";
 // Local Form Factory mock API. Google Maps is the only external exception.

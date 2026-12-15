@@ -21,6 +21,8 @@ ASSET_URL = re.compile(r'''https?://[^\s"'<>\\]+?\.(?:jpg|jpeg|png|webp|gif|svg|
 NAVIGATION_ALIASES = {
     ('online.formfactory.cz', '/zone'):
         ('online.formfactory.cz', '/Login/SystemLogin'),
+    ('online.formfactory.cz', '/buy-membership'):
+        ('www.formfactory.cz', '/clenstvi'),
 }
 
 
@@ -115,6 +117,27 @@ def main():
         u = urlsplit(urljoin(origin, raw))
         path = u.path.lstrip('/')
         target = None
+
+        if nav and u.netloc.lower() == 'kosik.formfactory.cz':
+            match = re.fullmatch(r'/koupit/(\d+)/(\d+)/?', u.path)
+
+            if match:
+                club_id, membership_id = match.groups()
+
+                cart = out / 'kosik.formfactory.cz' / 'koupit' / 'index.html'
+
+                if cart.is_file():
+                    relative = quote(
+                        os.path.relpath(cart, file.parent).replace(os.sep, '/'),
+                        safe='/._-'
+                    )
+
+                    stats['checkout_links'] += 1
+
+                    return (
+                        f'{relative}?clubId={club_id}'
+                        f'&membershipId={membership_id}'
+                    )
         if nav:
             target = pages.get((u.netloc.lower(), u.path.rstrip('/')))
             if target is None:

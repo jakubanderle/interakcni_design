@@ -7,7 +7,7 @@ body header, body nav, body #calendar_header_right, body #calendar_registered_me
     max-width: 1080px;
 }
 body {
-    background: #565656 url("https://www.formfactory.cz/timetable/timetable_03.jpg") 50% 0%;
+    background: #565656 url("timetable_03.jpg") 50% 0%;
     background-size: 1080px auto !important;
 }
 body #widecontainer {
@@ -296,7 +296,7 @@ h1 {
     font-size: 8px;
 }
 .calendar_table .event.health:before {
-    background-image: url("https://www.formfactory.cz/timetable/icon-healthy.png");
+    background-image: url("icon-healthy.png");
     background-size: 24px auto;
     background-repeat: no-repeat;
     background-position: 100% 100%;
