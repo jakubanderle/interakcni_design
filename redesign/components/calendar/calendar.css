@@ -1,0 +1,15 @@
+.ff-booking-dialog { box-sizing:border-box; width:min(520px, calc(100vw - 32px)); max-height:90vh; overflow:auto; background:#fff; color:#222; border:0; border-radius:6px; padding:32px; box-shadow:0 12px 50px #0005; font:16px Arial,sans-serif; }
+.ff-booking-dialog::backdrop { background:#000b; }
+.ff-booking-dialog h2 { margin:0 30px 24px 0; color:#222; font-size:24px; }
+.ff-booking-dialog dl { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:0 0 24px; }
+.ff-booking-dialog dt { font-weight:bold; }
+.ff-booking-dialog dd { margin:0; }
+.ff-booking-close { position:absolute; top:8px; right:12px; background:transparent; color:#222; border:0; font-size:28px; cursor:pointer; }
+.ff-booking-action,.ff-booking-row button { background:#d71920; color:white; border:0; padding:12px 20px; cursor:pointer; font-weight:bold; }
+.ff-booking-action { width:100%; }
+.ff-booking-action:disabled { opacity:.5; cursor:not-allowed; }
+.ff-booking-status { color:#176b35; padding:12px; background:#e9f5eb; }
+.ff-booking-note { font-size:12px; color:#666; margin:16px 0 0; }
+.ff-booking-row { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:8px 0; }
+.event[role=button] { cursor:pointer; }
+.event .availability { font-size:11px; }
